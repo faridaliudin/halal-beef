@@ -1,0 +1,199 @@
+================================================================================
+BLUEPRINT WEBSITE & SISTEM PENDATAAN RPH
+PT HALAL THOYYIBAN FOOD (FINAL REVISI)
+================================================================================
+
+Dokumen ini berisi rencana fitur, struktur halaman, alur pendataan karkas,
+serta arsitektur teknis website PT Halal Thoyyiban Food yang telah diselaraskan
+dengan revisi Tim Media & hasil diskusi manajemen.
+
+
+--------------------------------------------------------------------------------
+1. PENYELARASAN RUANG LINGKUP (KONDISI SAAT INI)
+--------------------------------------------------------------------------------
+
+A. YANG DITAMPILKAN & DIBANGUN (FOKUS SAAT INI):
+- Identitas Logo: Tetap menggunakan logo resmi perusahaan (Halal Beef /
+  PT Halal Thoyyiban Food) dengan palet warna: #7F2020, #869B7E, #C9CAAC, #F6F3EB.
+- Company Profile PT Halal Thoyyiban Food (sejarah, pengalaman RPH, fasilitas,
+  standar halal & higienis).
+- Layanan RPH:
+  1) Jasa Pemotongan sapi untuk bandar yang membawa sapi sendiri.
+  2) Penyediaan sapi potong BX + jasa potong di RPH.
+- Pemesanan Daging Segar (Fresh - By Order).
+- Form Kemitraan (untuk calon mitra bandar / kerja sama).
+- Artikel & Berita RPH (edukasi ilmu perdagingan/persapian & dokumentasi kegiatan).
+- Dashboard Admin Internal:
+  1) Pencatatan Karkas Berbasis Eartag, Faktur Jalan & Belah 4 + Rekap Bulanan.
+  2) Manajemen Data Mitra (Nama Mitra, Jam Pemotongan, Alamat).
+  3) Daftar & Input Manual Pesanan Daging Fresh (By Order).
+  4) Daftar Pengajuan Kemitraan Masuk.
+  5) CMS Artikel & Berita Kunjungan beserta dokumentasi (untuk Tim Media).
+
+B. YANG TIDAK DITAMPILKAN DULU:
+- Katalog produk olahan daging (sosis, bakso, daging giling kemasan, dll).
+- Produk daging chilled / frozen kemasan ritel.
+- Keranjang belanja e-commerce kompleks & Payment Gateway.
+
+Catatan: Struktur sistem tetap dibuat modular sehingga jika suatu saat lini
+produksi siang / chilled / olahan / suplai supermarket dibuka kembali, fitur
+tersebut bisa ditambahkan tanpa bongkar ulang website.
+
+
+--------------------------------------------------------------------------------
+2. ALUR KERJA SISTEM (PUBLIK -> LAPANGAN -> DASHBOARD ADMIN)
+--------------------------------------------------------------------------------
+
+[Website Publik]
+  - Beranda & Company Profile
+  - Layanan RPH, Form Pemesanan Daging Fresh & Form Kemitraan --> Masuk ke Admin
+  - Artikel Edukasi, Berita Kunjungan & Dokumentasi           <-- Diterbitkan dari Admin
+
+[Alur Lapangan RPH - Potong Malam] [tidak perlu ditampilkan dihalaman utama]
+  1) Sapi BX datang dari Feedlot dengan nomor eartag sudah terpasang di kuping
+     sapi & data Berat Hidup di Faktur Jalan (jadwal datang tidak menentu, bisa
+     seminggu sekali atau dua kali; atau sapi bawaan bandar sendiri untuk jasa potong).
+  2) Proses pemotongan syar'i & pembelahan karkas menjadi 4 bagian (Belah 4).
+  3) Bandar / pemesan mencatat timbangan 4 paha lalu melaporkan ke manajemen.
+  4) Manajemen menginput data per Nomor Eartag ke Dashboard Admin -> Rekap Bulanan.
+
+
+--------------------------------------------------------------------------------
+3. STRUKTUR HALAMAN WEBSITE PUBLIK
+--------------------------------------------------------------------------------
+
+1. BERANDA (HOME)
+   - Profil singkat PT Halal Thoyyiban Food (RPH ruminansia besar).
+   - Ringkasan 3 layanan aktif:
+     a. Jasa Pemotongan Sapi (apabila bandar membawa sapi sendiri)
+     b. Penyediaan Sapi Potong BX
+     c. Pemesanan Daging Segar (Fresh - By Order)
+   - Sorotan fasilitas RPH & jaminan standar halal/ASUH.
+   - Cuplikan 3 Artikel / Berita Kunjungan terbaru.
+   - Tombol cepat ke Form Pemesanan Daging Fresh & WhatsApp Admin/Manajemen.
+
+2. TENTANG KAMI & FASILITAS
+   - Sejarah & rekam jejak PT Halal Thoyyiban Food (akan diisi dari Company Profile).
+   - Galeri foto fasilitas RPH (kandang, area potong higienis, area timbang, dll).
+   - foto produk saat ini, seperti sapi bx, lalu beberapa potongan daging sebagai referensi pelanggan
+   - Legalitas & sertifikasi aktif (Halal, NKV, JULEHA - sesuai dokumen resmi).
+
+3. LAYANAN, PEMESANAN DAGING FRESH & KEMITRAAN
+   - Form Pesan Daging Fresh / Pertanyaan Layanan:
+     * Nama Lengkap / Usaha
+     * Alamat
+     * Nomor WhatsApp / Kontak
+     * Jenis Kebutuhan (Daging Fresh / Jasa Potong / Beli Sapi BX + Potong)
+     * Estimasi Jumlah (kg / ekor) & Tanggal Dibutuhkan
+     * Keterangan Pengambilan (Ambil Sendiri / Kirim)
+     * Catatan Tambahan
+     (Masuk ke Dashboard Admin & bisa diteruskan ke WhatsApp).
+   - Form Kemitraan:
+     * Nama Calon Mitra / Usaha
+     * Nomor WhatsApp / Kontak
+     * Alamat / Lokasi Pasar
+     * Jenis Kemitraan (Bandar Daging / Jasa Potong Rutin / Lainnya)
+     * Catatan / Pesan
+
+4. ARTIKEL & BERITA RPH
+   - Kategori 1: Ilmu Perdagingan & Persapian (mis. sapi BX, klasifikasi
+     Bull/Steer/Heifer/Cow, karkas belah 4, ciri daging fresh sehat, sembelih halal).
+   - Kategori 2: Berita, Kunjungan & Dokumentasi Kegiatan RPH (kunjungan dinas,
+     instansi, mitra, atau kegiatan RPH lainnya).
+
+5. KONTAK & LOKASI
+   - Alamat lengkap RPH & Google Maps (termasuk akses truk ternak).
+   - Jam operasional potong malam & jam layanan administrasi.
+   - Kontak WhatsApp & email resmi perusahaan.
+
+
+--------------------------------------------------------------------------------
+4. DETAIL FITUR DASHBOARD ADMIN INTERNAL
+--------------------------------------------------------------------------------
+
+A. MODUL PENCATATAN KARKAS SAPI (EARTAG, FAKTUR JALAN & BELAH 4)
+   Form Input per Ekor Sapi:
+   1. Tanggal Potong (default tanggal hari/malam berjalan)
+   2. Nomor Eartag Sapi (contoh: BX-88412; atau keterangan "Sapi Bawaan Bandar")
+   3. Nama Bandar / Mitra (pilih dari daftar mitra terdaftar atau ketik baru)
+   4. Kategori Layanan:
+      - Sapi BX
+      - Jasa Potong Saja (sapi milik bandar sendiri)
+   5. Jenis Sapi:
+      - Jika Sapi BX     : Pilihan Bull / Steer / Heifer / Cow
+      - Jika Sapi Bandar : Input manual (mis. Limosin, Simental, Bali, PO, dll)
+   6. Berat Hidup dari Faktur Jalan (kg)
+   7. Berat Karkas Belah 4 (kg):
+      - Paha Depan Kanan (kg)
+      - Paha Depan Kiri (kg)
+      - Paha Belakang Kanan (kg)
+      - Paha Belakang Kiri (kg)
+   8. Kalkulasi Otomatis Sistem:
+      - Total Berat Karkas (kg) = Depan Kanan + Depan Kiri + Belakang Kanan + Belakang Kiri
+      - Rendemen Karkas (%)     = (Total Berat Karkas / Berat Hidup) x 100%
+   9. Kolom Finansial & Status Pembayaran [OPSIONAL - MASIH DALAM PENGAJUAN]:
+      - Harga Jual Sapi (Rp)    : Fleksibel per bandar sesuai negosiasi
+                                  (diisi 0 jika Jasa Potong Saja)
+      - Biaya Jasa Potong (Rp)  : Tarif standar seragam RPH per ekor
+                                  (tetap bisa diedit bila perlu)
+      - Total Tagihan (Rp)      : Otomatis (Harga Sapi + Biaya Potong)
+      - Status Pembayaran       : Belum Dibayar / DP (Sebagian) / Lunas
+   10. Catatan Tambahan (opsional)
+
+   Form Input & Kelola Data Mitra:
+   1. Nama Mitra
+   2. Jam Pemotongan (jadwal rutin mitra)
+   3. Alamat
+   4. Kontak / No. WA (opsional)
+
+   Fitur Rekap Bulanan Otomatis:
+   - Filter berdasarkan: Bulan & Tahun, Nama Mitra/Bandar, Kategori Layanan,
+     Jenis Sapi, dan Status Bayar (opsional).
+   - Ringkasan instan: Total Ekor, Total Berat Hidup, Total Karkas (kg),
+     Rata-rata Rendemen (%) [opsional], Total Tagihan / Lunas / Piutang [opsional].
+   - Ekspor laporan: Unduh Excel (.CSV) dan Cetak Laporan (PDF).
+
+B. MODUL PESANAN DAGING FRESH (BY ORDER) & KEMITRAAN
+   - Daftar pesanan daging segar dari Website Publik + Form Input Pesanan Manual
+     (untuk pesanan yang masuk via WA/telepon):
+     * Nama
+     * Alamat
+     * Kebutuhan
+     * Kontak
+     * Keterangan (Ambil Sendiri / Kirim)
+     * Status: Baru -> Diproses -> Selesai (atau cukup Baru -> Selesai)
+   - Daftar pengajuan dari Form Kemitraan (untuk ditindaklanjuti manajemen).
+
+C. MODUL CMS ARTIKEL, BERITA & DOKUMENTASI (TIM MEDIA)
+   - Tambah, edit, dan publikasikan artikel edukasi atau berita kunjungan beserta
+     dokumentasi foto (judul, kategori, foto sampul/galeri, isi artikel) tanpa coding.
+
+D. Buat beberapa kategori user untuk login
+ - admin
+ - manajer
+ - tim media
+
+--------------------------------------------------------------------------------
+5. ARSITEKTUR TEKNIS & SKEMA HEMAT BUDGET (CLOUDFLARE)
+--------------------------------------------------------------------------------
+
+Target biaya rutin: CUKUP BAYAR DOMAIN SAJA (+/- Rp 250.000 - Rp 400.000 / tahun).
+
+- Domain Perusahaan   : .co.id atau .com (bayar tahunan)
+- Penyimpanan Kode    : GitHub Free - Private Repository (Rp 0)
+- Hosting & Backend   : Cloudflare Workers + Static Assets (Rp 0 - 100rb req/hari)
+- Database SQL        : Cloudflare D1 (Rp 0 - 500 MB/db, 5 GB/akun)
+  Tabel utama (disesuaikan dengan revisi terbaru):
+  1) carcass_records       (tanggal, eartag, mitra_id/nama_mitra, kategori_layanan,
+                            jenis_sapi, berat_hidup, paha_dk, paha_dki, paha_bk,
+                            paha_bki, total_karkas, rendemen, harga_sapi [opsional],
+                            biaya_potong [opsional], status_pembayaran [opsional],
+                            catatan)
+  2) bandar_partners       (nama_mitra, jam_pemotongan, alamat, kontak_wa)
+  3) fresh_orders          (nama, alamat, kebutuhan, kontak, keterangan_ambil_kirim,
+                            status, sumber_web_atau_manual, tanggal)
+  4) partnership_inquiries (nama_calon_mitra, kontak, alamat, jenis_kemitraan,
+                            pesan, status, tanggal)
+  5) articles              (judul, kategori, foto_dokumentasi, isi, tanggal, status)
+- Keamanan & SSL      : Cloudflare DNS, HTTPS/SSL & Turnstile anti-spam (Rp 0)
+- Email Forward       : Cloudflare Email Routing -> Gmail kantor (Rp 0)
