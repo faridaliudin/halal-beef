@@ -11,89 +11,99 @@ const ROLE_PERMISSIONS = {
   superadmin: {
     sections: [
       "overview",
+      "stock-input", "stock-list",
       "karkas-input", "karkas-list",
-      "keuangan-rekap", "keuangan-transaksi",
+      "keuangan-input", "keuangan-rekap",
       "mitra-input", "mitra-list",
       "orders-input", "orders-list",
       "cms-input", "cms-list",
       "users"
     ],
     defaultSection: "overview",
+    canWriteStock: true,
     canWriteKarkas: true,
-    canEditPayment: true,
+    canEditBilling: true,
     canSeeFinancial: true,
     canWriteMitra: true,
     canWriteOrders: true,
     canWriteCms: true,
+    canViewUsers: true,
     canManageUsers: true
+  },
+  owner: {
+    sections: [
+      "overview",
+      "stock-list",
+      "karkas-list",
+      "keuangan-rekap",
+      "mitra-list",
+      "orders-list",
+      "cms-list",
+      "users"
+    ],
+    defaultSection: "overview",
+    canWriteStock: false,
+    canWriteKarkas: false,
+    canEditBilling: false,
+    canSeeFinancial: true,
+    canWriteMitra: false,
+    canWriteOrders: false,
+    canWriteCms: false,
+    canViewUsers: true,
+    canManageUsers: false
   },
   admin: {
     sections: [
       "overview",
+      "stock-input", "stock-list",
       "karkas-input", "karkas-list",
       "mitra-input", "mitra-list",
-      "orders-input", "orders-list",
-      "cms-input", "cms-list"
+      "orders-input", "orders-list"
     ],
     defaultSection: "overview",
+    canWriteStock: true,
     canWriteKarkas: true,
-    canEditPayment: true,
-    canSeeFinancial: true,
+    canEditBilling: false,
+    canSeeFinancial: false,
     canWriteMitra: true,
     canWriteOrders: true,
-    canWriteCms: true,
+    canWriteCms: false,
+    canViewUsers: false,
     canManageUsers: false
   },
   bendahara: {
     sections: [
       "overview",
-      "keuangan-rekap", "keuangan-transaksi",
+      "keuangan-input", "keuangan-rekap",
       "karkas-list",
       "mitra-list"
     ],
     defaultSection: "keuangan-rekap",
+    canWriteStock: false,
     canWriteKarkas: false,
-    canEditPayment: true,
+    canEditBilling: true,
     canSeeFinancial: true,
     canWriteMitra: false,
     canWriteOrders: false,
     canWriteCms: false,
+    canViewUsers: false,
     canManageUsers: false
   },
   humas: {
     sections: [
       "overview",
-      "cms-input", "cms-list",
-      "orders-input", "orders-list",
-      "mitra-list"
+      "cms-input", "cms-list"
     ],
     defaultSection: "cms-list",
+    canWriteStock: false,
     canWriteKarkas: false,
-    canEditPayment: false,
+    canEditBilling: false,
     canSeeFinancial: false,
     canWriteMitra: false,
-    canWriteOrders: true,
+    canWriteOrders: false,
     canWriteCms: true,
+    canViewUsers: false,
     canManageUsers: false
-  },
-  owner: {
-    sections: [
-      "overview",
-      "karkas-input", "karkas-list",
-      "keuangan-rekap", "keuangan-transaksi",
-      "mitra-input", "mitra-list",
-      "orders-input", "orders-list",
-      "cms-input", "cms-list",
-      "users"
-    ],
-    defaultSection: "overview",
-    canWriteKarkas: true,
-    canEditPayment: true,
-    canSeeFinancial: true,
-    canWriteMitra: true,
-    canWriteOrders: true,
-    canWriteCms: true,
-    canManageUsers: true
   }
 };
 

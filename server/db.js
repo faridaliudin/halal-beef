@@ -45,6 +45,18 @@ function initDatabase(dbPath) {
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
+    CREATE TABLE IF NOT EXISTS cattle_stock (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      arrival_date TEXT NOT NULL,
+      eartag TEXT NOT NULL UNIQUE,
+      feedlot TEXT NOT NULL DEFAULT 'Feedlot Mitra',
+      jenis TEXT NOT NULL DEFAULT 'Steer',
+      live_weight REAL NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'Tersedia' CHECK(status IN ('Tersedia', 'Sudah Dipotong')),
+      note TEXT NOT NULL DEFAULT '-',
+      created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+    );
+
     CREATE TABLE IF NOT EXISTS bandar_partners (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nama TEXT NOT NULL,
@@ -68,8 +80,21 @@ function initDatabase(dbPath) {
       bkiri REAL NOT NULL DEFAULT 0,
       harga_sapi INTEGER NOT NULL DEFAULT 0,
       biaya_potong INTEGER NOT NULL DEFAULT 350000,
+      paid_amount INTEGER NOT NULL DEFAULT 0,
       pay_status TEXT NOT NULL DEFAULT 'Belum Dibayar',
       note TEXT NOT NULL DEFAULT '-',
+      created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+    );
+
+    /* Struktur modular siap pakai untuk pemasukan/pengeluaran operasional umum */
+    CREATE TABLE IF NOT EXISTS finance_entries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      date TEXT NOT NULL,
+      type TEXT NOT NULL CHECK(type IN ('pemasukan', 'pengeluaran')),
+      category TEXT NOT NULL,
+      description TEXT NOT NULL,
+      amount INTEGER NOT NULL DEFAULT 0,
+      created_by TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
@@ -121,39 +146,47 @@ function initDatabase(dbPath) {
     );
   `);
 
-  migrateUsersTableIfNeeded(db);
+  migrateSchemaIfNeeded(db);
   seedInitialData(db);
   return db;
 }
 
-function migrateUsersTableIfNeeded(db) {
-  const row = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get();
-  if (!row || !row.sql || row.sql.includes("'superadmin'")) return;
+function migrateSchemaIfNeeded(db) {
+  // 1. Ensure users table supports superadmin
+  const userTbl = db.prepare("SELECT sql FROM sqlite_master WHERE type='table' AND name='users'").get();
+  if (userTbl && userTbl.sql && !userTbl.sql.includes("'superadmin'")) {
+    db.exec("BEGIN TRANSACTION;");
+    try {
+      db.exec(`
+        CREATE TABLE users_new (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          username TEXT NOT NULL UNIQUE,
+          password_hash TEXT NOT NULL,
+          role TEXT NOT NULL CHECK(role IN ('superadmin', 'admin', 'bendahara', 'humas', 'owner')),
+          role_label TEXT NOT NULL,
+          full_name TEXT NOT NULL,
+          title TEXT NOT NULL,
+          email TEXT NOT NULL,
+          description TEXT NOT NULL DEFAULT '',
+          created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+        );
+        INSERT INTO users_new (id, username, password_hash, role, role_label, full_name, title, email, description, created_at)
+        SELECT id, username, password_hash, role, role_label, full_name, title, email, description, created_at FROM users;
+        DROP TABLE users;
+        ALTER TABLE users_new RENAME TO users;
+      `);
+      db.exec("COMMIT;");
+    } catch (err) {
+      db.exec("ROLLBACK;");
+      throw err;
+    }
+  }
 
-  db.exec("BEGIN TRANSACTION;");
-  try {
-    db.exec(`
-      CREATE TABLE users_new (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        username TEXT NOT NULL UNIQUE,
-        password_hash TEXT NOT NULL,
-        role TEXT NOT NULL CHECK(role IN ('superadmin', 'admin', 'bendahara', 'humas', 'owner')),
-        role_label TEXT NOT NULL,
-        full_name TEXT NOT NULL,
-        title TEXT NOT NULL,
-        email TEXT NOT NULL,
-        description TEXT NOT NULL DEFAULT '',
-        created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
-      );
-      INSERT INTO users_new (id, username, password_hash, role, role_label, full_name, title, email, description, created_at)
-      SELECT id, username, password_hash, role, role_label, full_name, title, email, description, created_at FROM users;
-      DROP TABLE users;
-      ALTER TABLE users_new RENAME TO users;
-    `);
-    db.exec("COMMIT;");
-  } catch (err) {
-    db.exec("ROLLBACK;");
-    throw err;
+  // 2. Ensure carcass_records has paid_amount column
+  const cols = db.prepare("PRAGMA table_info(carcass_records)").all().map((c) => c.name);
+  if (!cols.includes("paid_amount")) {
+    db.exec("ALTER TABLE carcass_records ADD COLUMN paid_amount INTEGER NOT NULL DEFAULT 0;");
+    db.exec("UPDATE carcass_records SET paid_amount = harga_sapi + biaya_potong WHERE pay_status = 'Lunas';");
   }
 }
 
@@ -163,17 +196,33 @@ function seedInitialData(db) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
   const defaultUsers = [
-    ["superadmin", "superadmin123", "superadmin", "Super Admin", "Pengelola Website", "Super Administrator & IT", "superadmin@halalthoyyibanfood.co.id", "Pengelola penuh website, seluruh modul operasional, keuangan, CMS, manajemen akun staf, dan audit sistem."],
-    ["admin", "admin123", "admin", "Admin Operasional", "Ahmad Fauzi", "Kepala Operasional RPH", "admin@halalthoyyibanfood.co.id", "Input & kelola data pemotongan belah 4, data mitra bandar, pesanan daging fresh, kemitraan, dan artikel."],
-    ["bendahara", "bendahara123", "bendahara", "Bendahara", "Siti Rahmawati", "Bendahara & Keuangan", "keuangan@halalthoyyibanfood.co.id", "Kelola tagihan sapi & jasa potong, status pembayaran (Lunas/DP/Piutang), rekap keuangan bulanan, dan ekspor laporan."],
-    ["humas", "humas123", "humas", "Humas & Media", "Rizky Pratama", "Tim Humas & Publikasi", "humas@halalthoyyibanfood.co.id", "Kelola CMS artikel edukasi & dokumentasi kunjungan, tindak lanjut pengajuan kemitraan, dan pesanan daging fresh."],
-    ["owner", "owner123", "owner", "Owner", "H. Abdul Hakim", "Pemilik Perusahaan", "owner@halalthoyyibanfood.co.id", "Akses penuh eksekutif: ringkasan kinerja RPH, laporan pemotongan & keuangan, direktori mitra, pesanan, CMS, dan audit pengguna."]
+    ["superadmin", "superadmin123", "superadmin", "Super Admin", "Pengelola Website", "Super Administrator & IT", "halalthoyyibanfood88@gmail.com", "Akses penuh seluruh modul operasional, stok sapi BX, pemotongan, keuangan, CMS artikel, dan kelola akun pengguna."],
+    ["admin", "admin123", "admin", "Admin Operasional", "Ahmad Fauzi", "Kepala Operasional RPH", "admin@halalthoyyibanfood.co.id", "Fokus operasional: Stok Sapi BX, Data Pemotongan belah 4, Data Mitra Bandar, serta Pesanan & Kemitraan."],
+    ["bendahara", "bendahara123", "bendahara", "Bendahara", "Siti Rahmawati", "Bendahara & Keuangan", "keuangan@halalthoyyibanfood.co.id", "Memegang penuh input harga sapi, biaya potong, nominal DP/pelunasan, verifikasi pembayaran, dan rekap keuangan."],
+    ["humas", "humas123", "humas", "Humas & Media", "Rizky Pratama", "Tim Humas & Publikasi", "humas@halalthoyyibanfood.co.id", "Fokus penuh pengelolaan Artikel & Berita Edukasi beserta dokumentasi foto website."],
+    ["owner", "owner123", "owner", "Owner", "H. Abdul Hakim", "Pemilik Perusahaan", "owner@halalthoyyibanfood.co.id", "Pemantauan eksekutif menyeluruh (baca & unduh laporan) atas seluruh modul dan audit aktivitas sistem."]
   ];
   const existingUsers = db.prepare("SELECT username FROM users").all().map((u) => u.username);
   for (const u of defaultUsers) {
     if (!existingUsers.includes(u[0])) {
       insertUser.run(u[0], hashPassword(u[1]), u[2], u[3], u[4], u[5], u[6], u[7]);
     }
+  }
+
+  const stockCount = db.prepare("SELECT COUNT(*) AS c FROM cattle_stock").get().c;
+  if (stockCount === 0) {
+    const insStock = db.prepare(`
+      INSERT INTO cattle_stock (arrival_date, eartag, feedlot, jenis, live_weight, status, note)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `);
+    const stockRows = [
+      ["2026-12-25", "BX-88501", "Feedlot Lampung Jaya", "Steer", 495, "Tersedia", "Siap potong malam, fattening 90 hari"],
+      ["2026-12-25", "BX-88502", "Feedlot Lampung Jaya", "Bull", 518, "Tersedia", "Perototan padat, sehat karantina"],
+      ["2026-12-25", "BX-88503", "Feedlot Subang Agro", "Heifer", 442, "Tersedia", "Dara BX kondisi prima"],
+      ["2026-12-24", "BX-88504", "Feedlot Subang Agro", "Steer", 486, "Tersedia", "Kandang Blok A"],
+      ["2026-12-23", "BX-88420", "Feedlot Lampung Jaya", "Steer", 488, "Sudah Dipotong", "Dipotong 24 Des — H. Ridwan"]
+    ];
+    for (const r of stockRows) insStock.run(...r);
   }
 
   const mitraCount = db.prepare("SELECT COUNT(*) AS c FROM bandar_partners").get().c;
@@ -192,15 +241,15 @@ function seedInitialData(db) {
   if (karkasCount === 0) {
     const insertKarkas = db.prepare(`
       INSERT INTO carcass_records
-      (date, eartag, bandar, service, jenis, live_weight, dk, dkiri, bk, bkiri, harga_sapi, biaya_potong, pay_status, note)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (date, eartag, bandar, service, jenis, live_weight, dk, dkiri, bk, bkiri, harga_sapi, biaya_potong, paid_amount, pay_status, note)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const rows = [
-      ["2026-12-24", "BX-88420", "H. Ridwan (Pasar Induk)", "Sapi BX", "Steer", 488, 67.5, 66.5, 62.0, 61.5, 26100000, 350000, "Lunas", "Karkas padat, lemak merata"],
-      ["2026-12-23", "BX-88415", "Bpk. Hendra (Pasar Baru)", "Sapi BX", "Bull", 505, 70.0, 69.0, 64.5, 64.0, 26900000, 350000, "Belum Dibayar", "Jatuh tempo H+3"],
-      ["2026-12-22", "Sapi Bawaan Bandar", "Bandar Jaya Makmur", "Jasa Potong Saja", "Limosin", 455, 60.5, 60.0, 56.0, 55.5, 0, 350000, "Lunas", "Sapi bawaan sendiri"],
-      ["2026-12-20", "BX-88390", "UD Daging Berkah", "Sapi BX", "Heifer", 430, 57.0, 56.5, 53.0, 52.5, 23100000, 350000, "DP / Sebagian", "DP Rp 10.000.000 via transfer"],
-      ["2026-11-28", "BX-87901", "H. Ridwan (Pasar Induk)", "Sapi BX", "Cow", 460, 61.5, 61.0, 57.5, 57.0, 24200000, 350000, "Lunas", "-"]
+      ["2026-12-24", "BX-88420", "H. Ridwan (Pasar Induk)", "Sapi BX", "Steer", 488, 67.5, 66.5, 62.0, 61.5, 26100000, 350000, 26450000, "Lunas", "Karkas padat, lemak merata"],
+      ["2026-12-23", "BX-88415", "Bpk. Hendra (Pasar Baru)", "Sapi BX", "Bull", 505, 70.0, 69.0, 64.5, 64.0, 26900000, 350000, 0, "Belum Dibayar", "Jatuh tempo H+3"],
+      ["2026-12-22", "Sapi Bawaan Bandar", "Bandar Jaya Makmur", "Jasa Potong Saja", "Limosin", 455, 60.5, 60.0, 56.0, 55.5, 0, 350000, 350000, "Lunas", "Sapi bawaan sendiri"],
+      ["2026-12-20", "BX-88390", "UD Daging Berkah", "Sapi BX", "Heifer", 430, 57.0, 56.5, 53.0, 52.5, 23100000, 350000, 10000000, "DP / Sebagian", "DP Rp 10.000.000 via transfer"],
+      ["2026-11-28", "BX-87901", "H. Ridwan (Pasar Induk)", "Sapi BX", "Cow", 460, 61.5, 61.0, 57.5, 57.0, 24200000, 350000, 24550000, "Lunas", "-"]
     ];
     for (const r of rows) insertKarkas.run(...r);
   }
@@ -208,14 +257,14 @@ function seedInitialData(db) {
   const orderCount = db.prepare("SELECT COUNT(*) AS c FROM fresh_orders").get().c;
   if (orderCount === 0) {
     const ins = db.prepare("INSERT INTO fresh_orders (ref, nama, alamat, kebutuhan, kontak, ket, status, source, date) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
-    ins.run("HTF-FR-84102", "Katering Bu Lastri", "Perum Griya Indah Blok C4", "Daging Fresh — 30 kg (Has Luar & Sampil), 26 Des pagi", "0812-7740-5512", "Kirim", "Baru", "Website", "2026-12-24");
+    ins.run("HTF-FR-84102", "Katering Bu Lastri", "Perum Griya Indah Blok C4", "Katering / Rumah Makan — 30 kg (Has Luar & Sampil), 26 Des pagi", "0812-7740-5512", "Kirim", "Baru", "Website", "2026-12-24");
     ins.run("HTF-FR-83910", "Bpk. Taufik", "Jl. Merdeka No. 18", "Daging Fresh — 12 kg (Gandik untuk rendang)", "0813-9021-1180", "Ambil Sendiri", "Diproses", "Manual", "2026-12-23");
   }
 
   const partnerCount = db.prepare("SELECT COUNT(*) AS c FROM partnership_inquiries").get().c;
   if (partnerCount === 0) {
     const ins = db.prepare("INSERT INTO partnership_inquiries (ref, nama, kontak, alamat, jenis, pesan, status, date) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-    ins.run("HTF-MT-44210", "UD Sapi Sejahtera (H. Umar)", "0812-6654-3091", "Pasar Baru Selatan", "Bandar Daging", "Berminat ambil rutin 3–4 ekor sapi BX per minggu dengan jadwal potong pukul 01.00 WIB.", "Baru", "2026-12-23");
+    ins.run("HTF-MT-44210", "UD Sapi Sejahtera (H. Umar)", "0812-6654-3091", "Pasar Baru Selatan", "Bandar Pasar Tradisional (Sapi BX + Potong)", "Berminat ambil rutin 3–4 ekor sapi BX per minggu dengan jadwal potong pukul 01.00 WIB.", "Baru", "2026-12-23");
   }
 
   const artCount = db.prepare("SELECT COUNT(*) AS c FROM articles").get().c;
@@ -256,7 +305,7 @@ function seedInitialData(db) {
   const logCount = db.prepare("SELECT COUNT(*) AS c FROM activity_logs").get().c;
   if (logCount === 0) {
     const ins = db.prepare("INSERT INTO activity_logs (time, actor, action) VALUES (?, ?, ?)");
-    ins.run("2026-12-24 03:15", "Ahmad Fauzi (Admin Operasional)", "Mencatat karkas BX-88420 — H. Ridwan (257.5 kg, rendemen 52.8%)");
+    ins.run("2026-12-24 03:15", "Ahmad Fauzi (Admin Operasional)", "Mencatat pemotongan BX-88420 — H. Ridwan (257.5 kg, rendemen 52.8%)");
     ins.run("2026-12-24 07:40", "Siti Rahmawati (Bendahara)", "Memverifikasi pelunasan tagihan BX-88420 (Rp 26.450.000)");
     ins.run("2026-12-23 14:20", "Rizky Pratama (Humas & Media)", "Menayangkan artikel edukasi klasifikasi sapi BX & belah 4");
   }

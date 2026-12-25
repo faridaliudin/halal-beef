@@ -11,10 +11,28 @@
   let lastModalOpener = null;
 
   const beefCuts = {
+    kepala: {
+      name: "Kepala Sapi (Daging Kepala & Lidah)",
+      eng: "Head Meat & Beef Tongue",
+      quarter: "Bagian Kepala",
+      group: "other",
+      desc: "Meliputi daging pipi, cingur, serta lidah sapi yang memiliki tekstur empuk kenyal dan cita rasa gurih khas saat dimasak berbumbu kuat.",
+      char: "Kenyal empuk, kaya kolagen, sangat meresap bumbu",
+      cook: "Soto daging, semur lidah, sate padang, rujak cingur, tongseng"
+    },
+    leher: {
+      name: "Leher Sapi",
+      eng: "Beef Neck",
+      quarter: "Bagian Leher",
+      group: "other",
+      desc: "Berasal dari otot leher sapi yang aktif bekerja sehingga menghasilkan rasa kaldu daging yang sangat kuat dan gurih setelah dimasak perlahan.",
+      char: "Serat agak padat, rasa kaldu dalam, lembut bila direbus lama",
+      cook: "Rawon, gulai, rendang, semur, kaldu bakso, daging giling"
+    },
     sampil: {
       name: "Sampil / Paha Depan",
       eng: "Chuck / Blade",
-      quarter: "Paha depan (Forequarter)",
+      quarter: "Bagian Depan (Forequarter)",
       group: "fore",
       desc: "Berasal dari bagian bahu dan punuk depan sapi. Memiliki perpaduan daging dan jaringan ikat yang gurih bila dimasak perlahan.",
       char: "Serat sedang, rasa daging kuat dan juicy",
@@ -23,7 +41,7 @@
     iga: {
       name: "Iga Sapi",
       eng: "Ribs / Short Ribs",
-      quarter: "Paha depan (Forequarter)",
+      quarter: "Bagian Depan (Forequarter)",
       group: "fore",
       desc: "Daging yang menempel di sekitar tulang rusuk sapi, dikenal dengan cita rasa kaldu yang kaya dan tekstur lembut di sekitar tulang.",
       char: "Berlemak sedang, aroma kaldu kuat, empuk bila direbus",
@@ -32,7 +50,7 @@
     brisket: {
       name: "Sandung Lamur",
       eng: "Brisket",
-      quarter: "Paha depan (Forequarter)",
+      quarter: "Bagian Depan (Forequarter)",
       group: "fore",
       desc: "Terletak di bagian dada bawah dengan lapisan lemak gurih yang menyatu dengan serat daging sehingga tidak kering saat dimasak lama.",
       char: "Berlemak gurih, lembut setelah dimasak perlahan",
@@ -41,7 +59,7 @@
     sengkel: {
       name: "Sengkel",
       eng: "Beef Shank",
-      quarter: "Paha depan & belakang (Kaki)",
+      quarter: "Bagian Depan & Belakang",
       group: "fore",
       desc: "Berasal dari otot bagian atas kaki depan dan belakang sapi. Kaya kolagen alami yang berubah kenyal lembut saat direbus lama.",
       char: "Kaya kolagen, rendah lemak, gurih untuk kuah",
@@ -50,7 +68,7 @@
     tenderloin: {
       name: "Has Dalam",
       eng: "Tenderloin",
-      quarter: "Paha belakang (Hindquarter)",
+      quarter: "Bagian Belakang (Hindquarter)",
       group: "hind",
       desc: "Potongan daging paling empuk di bagian tengah belakang punggung sapi. Hampir tidak memiliki otot kerja keras sehingga teksturnya sangat lembut.",
       char: "Sangat empuk, minim lemak, cepat matang",
@@ -59,7 +77,7 @@
     sirloin: {
       name: "Has Luar",
       eng: "Sirloin",
-      quarter: "Paha belakang (Hindquarter)",
+      quarter: "Bagian Belakang (Hindquarter)",
       group: "hind",
       desc: "Terletak di punggung atas bagian belakang dengan lapisan lemak tipis di tepinya yang memberi aroma gurih alami saat dimasak.",
       char: "Empuk, berserat halus, gurih berlemak di tepi",
@@ -68,7 +86,7 @@
     flank: {
       name: "Samcan / Perut",
       eng: "Flank / Short Plate",
-      quarter: "Paha belakang (Hindquarter)",
+      quarter: "Bagian Belakang (Hindquarter)",
       group: "hind",
       desc: "Terletak di area perut bawah sapi dengan serat memanjang dan cita rasa gurih dari lemak tipis berlapis.",
       char: "Serat tegas, gurih berlemak, cocok diiris tipis melawan serat",
@@ -77,11 +95,29 @@
     paha: {
       name: "Paha Belakang (Gandik & Kelapa)",
       eng: "Topside / Eye Round / Knuckle",
-      quarter: "Paha belakang (Hindquarter)",
+      quarter: "Bagian Belakang (Hindquarter)",
       group: "hind",
       desc: "Bagian daging padat dari paha belakang (Gandik, Penutup, dan Kelapa) yang menjadi pilihan utama masakan tradisional Indonesia.",
       char: "Padat, serat rapi, rendah lemak, tidak mudah hancur",
       cook: "Rendang, dendeng balado, empal, abon sapi, bakso"
+    },
+    kaki: {
+      name: "Kaki Sapi (Kikil & Tunjang)",
+      eng: "Beef Feet / Trotters",
+      quarter: "Bagian Kaki",
+      group: "other",
+      desc: "Bagian kaki bawah sapi yang kaya gelatin dan kolagen alami. Menghasilkan tekstur lembut kenyal dan kuah kental yang gurih.",
+      char: "Tinggi kolagen & gelatin, tekstur lembut kenyal",
+      cook: "Gulai tunjang, soto kikil, lontong kikil, oseng kikil mercon"
+    },
+    buntut: {
+      name: "Buntut Sapi",
+      eng: "Oxtail",
+      quarter: "Bagian Buntut",
+      group: "other",
+      desc: "Potongan ekor sapi dengan perpaduan tulang, daging lembut, dan lemak gurih yang menjadi favorit utama untuk masakan berkuah maupun bakar.",
+      char: "Daging empuk menempel tulang, kaldu sangat gurih",
+      cook: "Sop buntut, buntut bakar madu, buntut goreng, rawon buntut"
     }
   };
 
@@ -122,7 +158,31 @@
       selectPubForm(formTab, preselectJenis);
     }
 
+    if (pageId === "about") {
+      selectAboutTab(formTab === "galeri" ? "galeri" : "profil");
+    }
+
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.selectAboutTab = function (tab) {
+    const btnP = document.getElementById("about-tab-profil");
+    const btnG = document.getElementById("about-tab-galeri");
+    const panP = document.getElementById("about-panel-profil");
+    const panG = document.getElementById("about-panel-galeri");
+    if (!btnP || !btnG || !panP || !panG) return;
+
+    const isGaleri = tab === "galeri";
+    btnP.setAttribute("aria-selected", isGaleri ? "false" : "true");
+    btnG.setAttribute("aria-selected", isGaleri ? "true" : "false");
+    btnP.className = isGaleri
+      ? "h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors"
+      : "h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors";
+    btnG.className = isGaleri
+      ? "h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors"
+      : "h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors";
+    panP.classList.toggle("hidden", isGaleri);
+    panG.classList.toggle("hidden", !isGaleri);
   };
 
   window.selectPubForm = function (tab, preselectJenis) {
@@ -135,18 +195,29 @@
     if (tab === "fresh") {
       btnF.setAttribute("aria-selected", "true");
       btnM.setAttribute("aria-selected", "false");
-      btnF.className = "min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors";
-      btnM.className = "min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors";
+      btnF.className = "min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors";
+      btnM.className = "min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors";
       formF.classList.remove("hidden");
       formM.classList.add("hidden");
-      if (preselectJenis) document.getElementById("pf-jenis").value = preselectJenis;
+      if (preselectJenis) {
+        const selF = document.getElementById("pf-jenis");
+        if (Array.from(selF.options).some(function (o) { return o.value === preselectJenis; })) {
+          selF.value = preselectJenis;
+        }
+      }
     } else {
       btnM.setAttribute("aria-selected", "true");
       btnF.setAttribute("aria-selected", "false");
-      btnM.className = "min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#3A4D34] text-[#F6F3EB] transition-colors";
-      btnF.className = "min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors";
+      btnM.className = "min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#3A4D34] text-[#F6F3EB] transition-colors";
+      btnF.className = "min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors";
       formM.classList.remove("hidden");
       formF.classList.add("hidden");
+      if (preselectJenis) {
+        const selM = document.getElementById("pm-jenis");
+        if (Array.from(selM.options).some(function (o) { return o.value === preselectJenis; })) {
+          selM.value = preselectJenis;
+        }
+      }
     }
   };
 
@@ -283,11 +354,22 @@
         s2.setAttribute("aria-pressed", "true");
       }
     }
+    if (key === "kaki") {
+      ["svg-cut-kaki2", "svg-cut-kaki3", "svg-cut-kaki4"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.stroke = "#161210";
+          el.style.strokeWidth = "4";
+          el.setAttribute("aria-pressed", "true");
+        }
+      });
+    }
 
     const foreKeys = Object.keys(beefCuts).filter(function (k) { return beefCuts[k].group === "fore"; });
     const hindKeys = Object.keys(beefCuts).filter(function (k) { return beefCuts[k].group === "hind"; });
+    const otherKeys = Object.keys(beefCuts).filter(function (k) { return beefCuts[k].group === "other"; });
     const pillBtn = function (k) {
-      return '<button type="button" aria-pressed="' + (k === key) + '" onclick="selectBeefCut(\'' + k + '\')" class="min-h-[36px] px-3 rounded-lg text-xs font-semibold transition-colors ' +
+      return '<button type="button" aria-pressed="' + (k === key) + '" onclick="selectBeefCut(\'' + k + '\')" class="min-h-[34px] px-2.5 rounded-lg text-xs font-semibold transition-colors ' +
         (k === key ? "bg-[#7F2020] text-[#F6F3EB]" : "bg-[#F6F3EB] border hairline text-[#534A41] hover:text-[#1B1714] hover:border-[#1B1714]/30") +
         '">' + HTF.escapeHtml(beefCuts[k].name) + "</button>";
     };
@@ -296,6 +378,7 @@
       '<div class="w-full space-y-2.5">' +
         '<div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-semibold text-[#3A4D34] mr-1">Depan:</span>' + foreKeys.map(pillBtn).join("") + "</div>" +
         '<div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-semibold text-[#7F2020] mr-1">Belakang:</span>' + hindKeys.map(pillBtn).join("") + "</div>" +
+        '<div class="flex flex-wrap items-center gap-1.5"><span class="text-xs font-semibold text-[#534A41] mr-1">Lainnya:</span>' + otherKeys.map(pillBtn).join("") + "</div>" +
       "</div>";
   };
 

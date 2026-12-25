@@ -5,47 +5,62 @@ PT HALAL THOYYIBAN FOOD
 
 CATATAN KEAMANAN:
 - File ini HANYA untuk dokumentasi internal pengelola/manajemen.
-- Server secara otomatis memblokir akses publik HTTP ke file ini.
+- Server secara otomatis memblokir akses publik HTTP ke file ini (HTTP 404).
 - Segera ubah kata sandi bawaan melalui menu "Pengguna & Audit" menggunakan
-  akun Super Admin atau Owner sebelum website dipublikasikan ke domain resmi.
+  akun Super Admin sebelum website dipublikasikan ke domain resmi.
 
 --------------------------------------------------------------------------------
-DAFTAR 5 AKUN BAWAAN (DEFAULT)
+DAFTAR 5 AKUN BAWAAN (DEFAULT) & HAK AKSES (RBAC)
 --------------------------------------------------------------------------------
 
 1. SUPER ADMIN (Pengelola Website)
    Username : superadmin
    Password : superadmin123
-   Akses    : Penuh seluruh modul (Data Pemotongan Input & Rekap, Keuangan,
-              Mitra Bandar, Pesanan & Kemitraan, Artikel & Berita, serta
-              Pengguna & Audit).
+   Akses    : Akses PENUH (Tambah, Edit, Hapus) di seluruh modul:
+              - Ringkasan & Infografis
+              - Stok Sapi BX (Input & Daftar)
+              - Data Pemotongan (Input & Daftar, tersinkron dengan Stok BX)
+              - Keuangan & Tagihan (Input Harga/Bayar & Rekap per Mitra)
+              - Mitra Bandar (Tambah, Edit, Hapus)
+              - Pesanan & Kemitraan (Tambah, Edit, Hapus)
+              - Artikel & Berita (Tulis, Edit, Hapus + Upload Foto)
+              - Pengguna & Audit (Tambah, Edit, Reset Sandi, Hapus Akun)
 
-2. ADMIN OPERASIONAL
-   Username : admin
-   Password : admin123
-   Akses    : Ringkasan, Data Pemotongan (Input & Rekap), Mitra Bandar
-              (Tambah & Daftar), Pesanan & Kemitraan (Input Manual & Daftar),
-              serta Artikel & Berita (Tulis & Daftar).
-
-3. BENDAHARA
-   Username : bendahara
-   Password : bendahara123
-   Akses    : Ringkasan Keuangan, Keuangan & Tagihan (Rekap per Mitra &
-              Verifikasi Pembayaran), Rekap Data Pemotongan (baca + ubah
-              status bayar), dan Daftar Mitra Bandar (baca).
-
-4. HUMAS & MEDIA
-   Username : humas
-   Password : humas123
-   Akses    : Ringkasan, Artikel & Berita (Tulis & Daftar + Upload Foto),
-              Pesanan & Kemitraan (Input Manual & Daftar), serta Daftar
-              Mitra Bandar (baca).
-
-5. OWNER (Pemilik Perusahaan)
+2. OWNER (Pemilik Perusahaan)
    Username : owner
    Password : owner123
-   Akses    : Penuh eksekutif seluruh modul termasuk Keuangan, Pengguna & Audit,
-              serta ubah kata sandi akun staf.
+   Akses    : HANYA BACA (Read-Only) di SELURUH modul (Ringkasan, Stok BX,
+              Data Pemotongan, Keuangan & Tagihan, Mitra Bandar, Pesanan &
+              Kemitraan, Artikel & Berita, serta Daftar Pengguna & Audit Log).
+              Dapat mengekspor laporan CSV dan mencetak rekap PDF.
+
+3. ADMIN OPERASIONAL
+   Username : admin
+   Password : admin123
+   Akses    : Fokus operasional RPH (Tambah, Edit, Hapus):
+              - Ringkasan Operasional
+              - Stok Sapi BX (Input & Daftar)
+              - Data Pemotongan (Input & Daftar — murni operasional tanpa harga)
+              - Mitra Bandar (Tambah, Edit, Hapus)
+              - Pesanan & Kemitraan (Tambah, Edit, Hapus)
+              (Tidak memiliki akses ke Keuangan, Artikel, maupun Pengguna)
+
+4. BENDAHARA
+   Username : bendahara
+   Password : bendahara123
+   Akses    : Fokus keuangan & penagihan:
+              - Ringkasan Keuangan
+              - Keuangan & Tagihan (Input & Edit Harga/kg, Biaya Potong,
+                Nominal DP/Terbayar, Status Bayar, serta Rekap per Mitra)
+              - Data Pemotongan (Hanya Baca)
+              - Mitra Bandar (Hanya Baca)
+
+5. HUMAS & MEDIA
+   Username : humas
+   Password : humas123
+   Akses    : Fokus publikasi (Tambah, Edit, Hapus):
+              - Ringkasan
+              - Artikel & Berita (Tulis, Edit, Hapus + Upload Foto)
 
 --------------------------------------------------------------------------------
 URL AKSES LOKAL (SAAT MENJALANKAN: node server/index.js)

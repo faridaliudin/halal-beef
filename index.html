@@ -1,27 +1,38 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PT Halal Thoyyiban Food — RPH Sapi Potong BX, Jasa Pemotongan &amp; Daging Segar</title>
-  <meta name="description" content="PT Halal Thoyyiban Food adalah Rumah Potong Hewan (RPH) ruminansia besar berstandar Halal BPJPH, NKV, dan ASUH. Melayani penyediaan sapi potong BX, jasa pemotongan, dan pemesanan daging segar." />
+  <meta name="description"
+    content="PT Halal Thoyyiban Food adalah Rumah Potong Hewan (RPH) ruminansia besar berstandar Halal BPJPH, NKV, dan ASUH. Melayani penyediaan sapi potong BX, jasa pemotongan, dan pemesanan daging segar." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
+
 <body class="bg-[#F6F3EB] text-[#1B1714] min-h-screen flex flex-col">
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="no-print fixed bottom-6 right-6 z-50 hidden max-w-sm bg-[#161210] text-[#F6F3EB] border border-white/15 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.28)] px-4 py-3.5 text-sm flex items-start gap-3">
-    <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#3A4D34] text-[#F6F3EB] shrink-0">
-      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true"
+    class="no-print fixed bottom-6 right-6 z-50 hidden max-w-sm bg-[#161210] text-[#F6F3EB] border border-white/15 rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.28)] px-4 py-3.5 text-sm flex items-start gap-3">
+    <span
+      class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#3A4D34] text-[#F6F3EB] shrink-0">
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
     </span>
     <div class="min-w-0 flex-1">
       <p id="toast-title" class="font-semibold text-[#F6F3EB] text-sm leading-snug">Berhasil</p>
       <p id="toast-msg" class="text-[#C9CAAC] text-xs mt-0.5 leading-relaxed"></p>
-      <button id="toast-undo-btn" type="button" class="hidden mt-2 text-xs font-semibold text-[#F6F3EB] underline hover:text-[#C9CAAC]">Urungkan</button>
+      <button id="toast-undo-btn" type="button"
+        class="hidden mt-2 text-xs font-semibold text-[#F6F3EB] underline hover:text-[#C9CAAC]">Urungkan</button>
     </div>
   </div>
 
@@ -30,50 +41,59 @@
     <div class="max-w-7xl mx-auto h-[72px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
       <!-- Brand -->
       <a href="#home" onclick="navigatePublic('home'); return false;" class="flex items-center gap-3 min-w-0 group">
-        <img src="assets/img/logo-red.png" alt="Logo Halal Beef — PT Halal Thoyyiban Food" class="h-10 w-auto object-contain shrink-0" />
+        <img src="assets/img/logo-red.png" alt="Logo Halal Beef — PT Halal Thoyyiban Food"
+          class="h-10 w-auto object-contain shrink-0" />
         <div class="hidden sm:block min-w-0 border-l hairline pl-3">
-          <p class="font-display text-sm font-semibold text-[#1B1714] leading-tight truncate">PT Halal Thoyyiban Food</p>
+          <p class="font-display text-sm font-semibold text-[#1B1714] leading-tight truncate">PT Halal Thoyyiban Food
+          </p>
           <p class="text-xs text-[#6C6257] leading-tight mt-0.5 truncate">RPH Ruminansia Besar · Halal &amp; NKV</p>
         </div>
       </a>
 
       <!-- Desktop Links -->
       <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-1 text-sm">
-        <button type="button" data-page="home" onclick="navigatePublic('home')" class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Beranda</button>
-        <button type="button" data-page="about" onclick="navigatePublic('about')" class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Tentang &amp; Fasilitas</button>
-        <button type="button" data-page="services" onclick="navigatePublic('services')" class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Layanan &amp; Pesan</button>
-        <button type="button" data-page="articles" onclick="navigatePublic('articles')" class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Artikel &amp; Berita</button>
-        <button type="button" data-page="contact" onclick="navigatePublic('contact')" class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Kontak</button>
+        <button type="button" data-page="home" onclick="navigatePublic('home')"
+          class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Beranda</button>
+        <button type="button" data-page="about" onclick="navigatePublic('about')"
+          class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Tentang &amp; Fasilitas</button>
+        <button type="button" data-page="services" onclick="navigatePublic('services')"
+          class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Layanan &amp; Pesan</button>
+        <button type="button" data-page="articles" onclick="navigatePublic('articles')"
+          class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Artikel &amp; Berita</button>
+        <button type="button" data-page="contact" onclick="navigatePublic('contact')"
+          class="pub-nav-btn h-9 px-3.5 rounded-lg font-medium transition-colors">Kontak</button>
       </nav>
 
       <!-- Right Actions -->
       <div class="flex items-center gap-2.5 shrink-0">
-        <a href="login.html" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg text-xs font-semibold text-[#534A41] hover:text-[#1B1714] hover:bg-[#ECE6D9] transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
-          <span>Login Staf</span>
-        </a>
-        <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')" class="btn-primary h-10 px-4 text-xs sm:text-sm">
-          <span>Pesan Daging Fresh</span>
+        <button type="button" onclick="navigatePublic('contact')" class="btn-primary h-10 px-4 text-xs sm:text-sm">
+          <span>Hubungi Kami</span>
         </button>
-        <button type="button" id="mob-menu-toggle" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border hairline text-[#1B1714] hover:bg-[#ECE6D9]">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <button type="button" id="mob-menu-toggle" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border hairline text-[#1B1714] hover:bg-[#ECE6D9]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="6" y2="6" />
+            <line x1="4" x2="20" y1="12" y2="12" />
+            <line x1="4" x2="20" y1="18" y2="18" />
+          </svg>
         </button>
       </div>
     </div>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobile-nav-drawer" class="hidden lg:hidden border-t hairline bg-[#FCFBF7] px-4 py-3 space-y-1">
-      <button type="button" data-page="home" onclick="navigatePublic('home'); toggleMobileMenu(false)" class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Beranda</button>
-      <button type="button" data-page="about" onclick="navigatePublic('about'); toggleMobileMenu(false)" class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Tentang &amp; Fasilitas</button>
-      <button type="button" data-page="services" onclick="navigatePublic('services'); toggleMobileMenu(false)" class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Layanan &amp; Pesan</button>
-      <button type="button" data-page="articles" onclick="navigatePublic('articles'); toggleMobileMenu(false)" class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Artikel &amp; Berita</button>
-      <button type="button" data-page="contact" onclick="navigatePublic('contact'); toggleMobileMenu(false)" class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Kontak &amp; Lokasi</button>
-      <div class="pt-2 mt-2 border-t hairline">
-        <a href="login.html" class="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-[#7F2020] bg-[#7F2020]/5">
-          <span>Portal Internal Staf (Login)</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </div>
+      <button type="button" data-page="home" onclick="navigatePublic('home'); toggleMobileMenu(false)"
+        class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Beranda</button>
+      <button type="button" data-page="about" onclick="navigatePublic('about'); toggleMobileMenu(false)"
+        class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Tentang &amp; Fasilitas</button>
+      <button type="button" data-page="services" onclick="navigatePublic('services'); toggleMobileMenu(false)"
+        class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Layanan &amp; Pesan</button>
+      <button type="button" data-page="articles" onclick="navigatePublic('articles'); toggleMobileMenu(false)"
+        class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Artikel &amp; Berita</button>
+      <button type="button" data-page="contact" onclick="navigatePublic('contact'); toggleMobileMenu(false)"
+        class="pub-nav-mob w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Kontak &amp; Lokasi</button>
     </div>
   </header>
 
@@ -84,62 +104,76 @@
     <!-- =================================================================== -->
     <div id="pub-page-home" class="pub-page active">
 
-      <!-- COMMITTED DARK ARCHITECTURAL HERO -->
+      <!-- =================================================================
+           SECTION 1 (BERANDA): HERO & PROFIL SINGKAT RPH
+           ================================================================= -->
       <section class="bg-[#161210] text-[#F6F3EB] border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 lg:pt-16 lg:pb-20">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div class="lg:col-span-6 space-y-6">
-              <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#F6F3EB] leading-[1.06] tracking-[-0.025em]">
-                Pemotongan sapi BX dan karkas belah 4 yang tertib, higienis, dan halal.
+              <h1
+                class="font-display text-4xl sm:text-5xl lg:text-[54px] font-semibold text-[#F6F3EB] leading-[1.06] tracking-[-0.025em]">
+                Dari RPH Hingga Ke Meja Makan
               </h1>
 
               <p class="text-base sm:text-lg text-[#D5CEC3] leading-relaxed max-w-xl">
-                PT Halal Thoyyiban Food melayani penyediaan sapi potong Brahman Cross dari feedlot, jasa pemotongan ruminansia besar sesuai syariat Islam, serta pemesanan daging sapi segar berdasarkan pesanan.
+                PT. Halal Thoyyiban Food melayani Rumah Potong Hewan Ruminansia Besar, dengan menyediakan berbagai
+                layanan seperti penyediaan sapi potong Brahman Cross, jasa pemotongan ruminansia besar sesuai syariat
+                Islam, serta pemesanan daging sapi segar.
               </p>
 
               <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')" class="btn-primary h-12 px-6 text-sm">
+                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')"
+                  class="btn-primary h-12 px-6 text-sm">
                   <span>Pesan daging fresh</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </button>
-                <button type="button" onclick="navigatePublic('services', 'mitra')" class="btn-ghost-dark h-12 px-5 text-sm">
+                <button type="button" onclick="navigatePublic('services', 'mitra')"
+                  class="btn-ghost-dark h-12 px-5 text-sm">
                   Ajukan kemitraan bandar
                 </button>
               </div>
 
-              <!-- Immediate Proof Strip -->
-              <div class="pt-8 mt-4 border-t border-white/12 grid grid-cols-2 sm:grid-cols-4 gap-5">
+              <!-- 3 Poin Keunggulan -->
+              <div class="pt-8 mt-4 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div>
-                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Sejak 2007</p>
-                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Berpengalaman lebih dari 19 tahun di industri RPH.</p>
+                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Berdiri Sejak 2007</p>
+                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Pengalaman hampir dua dekade mengelola RPH
+                    milik sendiri.</p>
                 </div>
                 <div>
-                  <p class="font-display text-base font-semibold text-[#F6F3EB]">40 Ekor / Hari</p>
-                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Fasilitas RPH milik sendiri &amp; kandang 50 ekor.</p>
+                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Halal, NKV &amp; AMDAL</p>
+                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Penyembelihan syar'i oleh tim JULEHA dengan
+                    izin resmi lengkap.</p>
                 </div>
                 <div>
-                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Halal &amp; NKV</p>
-                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Berizin operasional RPH, AMDAL, dan tim JULEHA.</p>
-                </div>
-                <div>
-                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Eartag &amp; Belah 4</p>
-                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Timbangan 4 paha &amp; berat hidup tercatat transparan.</p>
+                  <p class="font-display text-base font-semibold text-[#F6F3EB]">Daging Segar ASUH</p>
+                  <p class="text-xs text-[#AAA196] mt-1 leading-relaxed">Aman, Sehat, Utuh, dan Halal langsung dari
+                    pemotongan malam.</p>
                 </div>
               </div>
             </div>
 
-            <!-- Hero Photographic Plate -->
+            <!-- Hero Photographic Plate: Fasilitas Asli RPH -->
             <div class="lg:col-span-6">
-              <figure class="rounded-2xl overflow-hidden bg-[#1F1A17] border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <figure
+                class="rounded-2xl overflow-hidden bg-[#1F1A17] border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 <div class="aspect-[4/3] overflow-hidden">
-                  <img src="assets/img/brahman-hero.jpg" alt="Sapi potong Brahman Cross (BX) pilihan PT Halal Thoyyiban Food" class="w-full h-full object-cover object-center" />
+                  <img src="assets/img/compro/office-rph.jpg"
+                    alt="Fasilitas Rumah Potong Hewan PT Halal Thoyyiban Food di Jatiasih, Kota Bekasi"
+                    class="w-full h-full object-cover object-center" />
                 </div>
-                <figcaption class="px-5 py-4 bg-[#1F1A17] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <figcaption
+                  class="px-5 py-4 bg-[#1F1A17] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span class="flex items-center gap-2 text-[#E5DFD5] font-medium">
                     <span class="w-2 h-2 rounded-full bg-[#869B7E]"></span>
-                    <span>Sapi Potong Brahman Cross · Stok Feedlot Terdata</span>
+                    <span>Fasilitas RPH Milik Sendiri · Jatiasih, Kota Bekasi</span>
                   </span>
-                  <span class="font-mono-num text-[#C9CAAC]">BULL · STEER · HEIFER · COW</span>
+                  <span class="font-mono-num text-[#C9CAAC]">HALAL · NKV · JULEHA · ASUH</span>
                 </figcaption>
               </figure>
             </div>
@@ -147,16 +181,59 @@
         </div>
       </section>
 
-      <!-- ASYMMETRIC SERVICE LEDGER (NO IDENTICAL 3-CARD GRID) -->
-      <section class="py-16 sm:py-24 bg-[#F6F3EB]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-wrap items-end justify-between gap-6 mb-12">
+      <!-- =================================================================
+           SECTION 2 (BERANDA): TENTANG SINGKAT & RINGKASAN 3 LAYANAN AKTIF RPH
+           ================================================================= -->
+      <section id="beranda-layanan" class="py-16 sm:py-24 bg-[#F6F3EB]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+          <!-- Pengenalan Singkat Perusahaan -->
+          <div class="surface-card rounded-2xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#1B1714] tracking-[-0.02em]">
+                Mengenal PT Halal Thoyyiban Food
+              </h2>
+              <p class="text-sm sm:text-base text-[#534A41] leading-relaxed">
+                Berdiri sejak <strong>7 Juni 2007</strong> sebagai pemilik merek dagang <strong>Halal Beef®</strong>,
+                PT Halal Thoyyiban Food mengoperasikan fasilitas Rumah Potong Hewan (RPH) milik sendiri di Jatiasih,
+                Kota Bekasi. Didukung perizinan resmi Halal, NKV, dan AMDAL, kami berkomitmen menghadirkan proses
+                pemotongan yang tertib serta pasokan daging sapi segar yang higienis dan terpercaya.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="navigatePublic('about', 'profil')"
+                  class="btn-secondary h-10 px-4 text-xs sm:text-sm">
+                  Baca profil &amp; legalitas lengkap
+                </button>
+                <button type="button" onclick="navigatePublic('about', 'galeri')"
+                  class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#7F2020] hover:underline px-2 py-2">
+                  <span>Lihat galeri fasilitas RPH</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+              <img src="assets/img/compro/kandang-sapi.jpg" alt="Kandang penampungan RPH PT Halal Thoyyiban Food"
+                loading="lazy" class="w-full h-36 sm:h-40 object-cover rounded-xl border hairline" />
+              <img src="assets/img/compro/ruang-penanganan.jpg" alt="Ruang penanganan higienis RPH" loading="lazy"
+                class="w-full h-36 sm:h-40 object-cover rounded-xl border hairline" />
+            </div>
+          </div>
+
+          <!-- Ringkasan 3 Layanan Aktif RPH -->
+          <div>
+          <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
             <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#1B1714] tracking-[-0.02em] max-w-xl">
-              Tiga layanan aktif RPH untuk bandar daging dan pemesan langsung
+              Layanan aktif PT Halal Thoyyiban Food
             </h2>
-            <button type="button" onclick="navigatePublic('services')" class="inline-flex items-center gap-2 text-sm font-semibold text-[#7F2020] hover:underline">
+            <button type="button" onclick="navigatePublic('services')"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-[#7F2020] hover:underline shrink-0">
               <span>Buka formulir layanan</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </button>
           </div>
 
@@ -165,19 +242,26 @@
             <div class="lg:col-span-5 surface-card rounded-2xl overflow-hidden flex flex-col justify-between">
               <div>
                 <div class="aspect-[16/10] overflow-hidden bg-[#ECE6D9]">
-                  <img src="assets/img/beef-cuts.jpg" alt="Daging sapi segar hasil pemotongan malam RPH" class="w-full h-full object-cover" />
+                  <img src="assets/img/beef-cuts.jpg" alt="Daging sapi segar hasil pemotongan malam RPH"
+                    class="w-full h-full object-cover" />
                 </div>
                 <div class="p-6 sm:p-7 space-y-3">
                   <h3 class="font-display text-2xl font-semibold text-[#1B1714]">Pemesanan Daging Segar (By Order)</h3>
                   <p class="text-sm text-[#534A41] leading-relaxed">
-                    Daging sapi segar hasil pemotongan malam di RPH kami, bukan stok beku. Cocok untuk kebutuhan katering, rumah makan, hajatan, maupun rumah tangga dengan pilihan ambil di RPH atau pengiriman terjadwal.
+                    Daging sapi segar hasil pemotongan malam di RPH kami, bukan stok beku. Cocok untuk kebutuhan
+                    katering, rumah makan, hajatan, maupun rumah tangga dengan pilihan ambil di RPH atau pengiriman
+                    terjadwal.
                   </p>
                 </div>
               </div>
               <div class="px-6 sm:px-7 pb-6 sm:pb-7 pt-2">
-                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')" class="btn-primary h-11 px-5 text-sm w-full sm:w-auto">
+                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')"
+                  class="btn-primary h-11 px-5 text-sm w-full sm:w-auto">
                   <span>Pesan daging fresh</span>
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </button>
               </div>
             </div>
@@ -187,16 +271,22 @@
               <div class="p-6 sm:p-8 flex flex-col justify-between gap-5 flex-1">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                   <div class="space-y-2.5 max-w-xl">
-                    <h3 class="font-display text-2xl font-semibold text-[#1B1714]">Jasa Pemotongan dengan Sapi BX di RPH</h3>
+                    <h3 class="font-display text-2xl font-semibold text-[#1B1714]">Jasa Pemotongan dengan Sapi BX di RPH
+                    </h3>
                     <p class="text-sm text-[#534A41] leading-relaxed">
-                      Menyediakan sapi Australian Commercial Cross / Brahman Cross (BX) usia ±3 tahun (bobot potong ±500 kg, fattening 90 hari, karantina 14 hari) yang siap dipotong di RPH lengkap dengan nomor eartag dan timbangan karkas belah 4.
+                      Menyediakan sapi Australian Commercial Cross / Brahman Cross (BX) usia ±3 tahun (bobot potong ±500
+                      kg, fattening 90 hari, karantina 14 hari) yang siap dipotong di RPH lengkap dengan nomor eartag
+                      dan timbangan karkas belah 4.
                     </p>
                   </div>
-                  <span class="font-mono-num text-xs font-medium px-2.5 py-1 rounded-md bg-[#7F2020]/10 text-[#7F2020] shrink-0">Sapi BX + Potong</span>
+                  <span
+                    class="font-mono-num text-xs font-medium px-2.5 py-1 rounded-md bg-[#7F2020]/10 text-[#7F2020] shrink-0">Sapi
+                    BX + Potong</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <p class="text-xs text-[#6C6257]">Tercatat per eartag · Rekap timbangan 4 paha otomatis</p>
-                  <button type="button" onclick="navigatePublic('services', 'fresh', 'Beli Sapi BX + Potong')" class="btn-secondary h-10 px-4 text-xs sm:text-sm">
+                  <button type="button" onclick="navigatePublic('services', 'mitra', 'Bandar Pasar Tradisional (Sapi BX + Potong)')"
+                    class="btn-secondary h-10 px-4 text-xs sm:text-sm">
                     Tanyakan stok sapi BX
                   </button>
                 </div>
@@ -205,97 +295,202 @@
               <div class="p-6 sm:p-8 flex flex-col justify-between gap-5 flex-1">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                   <div class="space-y-2.5 max-w-xl">
-                    <h3 class="font-display text-2xl font-semibold text-[#1B1714]">Jasa Pemotongan Sapi Bawaan Sendiri</h3>
+                    <h3 class="font-display text-2xl font-semibold text-[#1B1714]">Jasa Pemotongan Sapi Bawaan Sendiri
+                    </h3>
                     <p class="text-sm text-[#534A41] leading-relaxed">
-                      Layanan pemotongan syar'i di fasilitas RPH kami bagi bandar atau mitra yang memiliki dan membawa sapi sendiri (Limosin, Simental, PO, Bali, maupun BX), lengkap dengan pembelahan karkas 4 paha dan penimbangan tertib.
+                      Layanan pemotongan syar'i di fasilitas RPH kami bagi bandar atau mitra yang memiliki dan membawa
+                      sapi sendiri (Limosin, Simental, PO, Bali, maupun BX), lengkap dengan pembelahan karkas 4 paha dan
+                      penimbangan tertib.
                     </p>
                   </div>
-                  <span class="font-mono-num text-xs font-medium px-2.5 py-1 rounded-md bg-[#3A4D34]/12 text-[#3A4D34] shrink-0">Jasa Potong</span>
+                  <span
+                    class="font-mono-num text-xs font-medium px-2.5 py-1 rounded-md bg-[#3A4D34]/12 text-[#3A4D34] shrink-0">Jasa
+                    Potong</span>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <p class="text-xs text-[#6C6257]">Kapasitas RPH 40 ekor/hari · Akses truk ternak Jatiasih, Bekasi</p>
-                  <button type="button" onclick="navigatePublic('services', 'fresh', 'Jasa Potong')" class="btn-secondary h-10 px-4 text-xs sm:text-sm">
+                  <button type="button" onclick="navigatePublic('services', 'mitra', 'Bandar Pasar Tradisional (Jasa Potong Sapi Sendiri)')"
+                    class="btn-secondary h-10 px-4 text-xs sm:text-sm">
                     Jadwalkan jasa potong
                   </button>
                 </div>
               </div>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
-      <!-- INTERACTIVE BEEF CUTS & BELAH 4 STUDIO -->
-      <section class="py-16 sm:py-24 bg-[#ECE6D9] border-y hairline">
+      <!-- =================================================================
+           SECTION 3 (BERANDA): DIAGRAM INTERAKTIF 12 BAGIAN SAPI
+           Seluruh bagian dapat diklik: Kepala, Leher, Sampil, Iga, Sandung Lamur,
+           Has Luar, Has Dalam, Samcan, Paha Belakang, Sengkel, Kaki, & Buntut.
+           ================================================================= -->
+      <section id="beranda-potongan" class="py-16 sm:py-24 bg-[#ECE6D9] border-y hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#1B1714] tracking-[-0.02em] max-w-xl">
-              Panduan potongan bagian sapi &amp; pembagian karkas belah 4
+          <div class="mb-10">
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#1B1714] tracking-[-0.02em] max-w-2xl">
+              Kenali Setiap Bagian Sapi &amp; Kegunaannya
             </h2>
-            <p class="text-sm text-[#534A41] max-w-md leading-relaxed">
-              Klik langsung pada diagram sapi atau pilih tombol bagian di bawah untuk melihat karakteristik serat daging, kuarter karkas, dan rekomendasi olahannya.
-            </p>
           </div>
 
           <div class="surface-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Left: Interactive SVG Butcher Diagram -->
+            <!-- Left: Interactive SVG Butcher Diagram (12 Clickable Parts) -->
             <div class="lg:col-span-7 space-y-5">
               <div class="bg-[#F6F3EB] border hairline rounded-xl p-4 sm:p-6">
-                <div class="flex items-center justify-between text-xs font-semibold mb-3 px-1">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold mb-3 px-1">
                   <span class="inline-flex items-center gap-2 text-[#3A4D34]">
                     <span class="w-2.5 h-2.5 rounded-sm bg-[#3A4D34]"></span>
-                    Paha depan (Forequarter)
+                    Bagian Depan
                   </span>
                   <span class="inline-flex items-center gap-2 text-[#7F2020]">
                     <span class="w-2.5 h-2.5 rounded-sm bg-[#7F2020]"></span>
-                    Paha belakang (Hindquarter)
+                    Bagian Belakang
+                  </span>
+                  <span class="inline-flex items-center gap-2 text-[#534A41]">
+                    <span class="w-2.5 h-2.5 rounded-sm bg-[#8B7D6B]"></span>
+                    Kepala, Leher, Kaki &amp; Buntut
                   </span>
                 </div>
 
-                <svg viewBox="0 0 640 310" class="w-full h-auto select-none" role="group" aria-label="Diagram interaktif potongan bagian sapi">
-                  <!-- Silhouette: Head, Neck, Legs & Tail -->
-                  <path d="M98,92 C78,86 58,92 42,108 L26,136 C22,144 26,154 36,156 L58,154 L76,174 L106,188 L112,110 Z" fill="#D4CDC0" />
-                  <path d="M52,96 C46,84 58,76 68,84" fill="none" stroke="#7F2020" stroke-width="4.5" stroke-linecap="round" />
-                  <path d="M562,102 C584,116 592,158 588,210" fill="none" stroke="#D4CDC0" stroke-width="5.5" stroke-linecap="round" />
-                  <rect x="138" y="252" width="24" height="40" rx="6" fill="#D4CDC0" />
-                  <rect x="180" y="252" width="22" height="36" rx="6" fill="#DFD9CD" />
-                  <rect x="470" y="252" width="24" height="40" rx="6" fill="#D4CDC0" />
-                  <rect x="514" y="252" width="24" height="40" rx="6" fill="#C9C2B3" />
+                <svg viewBox="0 0 640 315" class="w-full h-auto select-none" role="group"
+                  aria-label="Diagram interaktif 12 bagian sapi">
+                  <!-- Horn -->
+                  <path d="M50,96 C44,82 56,74 66,82" fill="none" stroke="#7F2020" stroke-width="4.5"
+                    stroke-linecap="round" />
 
-                  <!-- Forequarter Zones -->
-                  <path id="svg-cut-sampil" role="button" tabindex="0" aria-label="Sampil atau Chuck (Paha depan)" aria-pressed="false" onclick="selectBeefCut('sampil')" onkeydown="handleSvgKey(event, 'sampil')" d="M108,92 L226,86 L226,186 L122,190 L106,158 Z" class="beef-zone cursor-pointer" fill="#3A4D34" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="166" y="140" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600" class="pointer-events-none">Sampil</text>
-                  <text x="166" y="156" text-anchor="middle" fill="#D5DEC9" font-size="11" class="pointer-events-none">Chuck</text>
+                  <!-- 1. KEPALA (Head) -->
+                  <path id="svg-cut-kepala" role="button" tabindex="0" aria-label="Kepala Sapi (Daging Kepala dan Lidah)"
+                    aria-pressed="false" onclick="selectBeefCut('kepala')" onkeydown="handleSvgKey(event, 'kepala')"
+                    d="M84,92 C66,86 50,94 36,112 L22,138 C18,146 24,156 34,158 L58,156 L78,166 L86,110 Z"
+                    class="beef-zone cursor-pointer" fill="#8B7D6B" stroke="#F6F3EB" stroke-width="3" />
+                  <text x="52" y="135" text-anchor="middle" fill="#F6F3EB" font-size="11" font-weight="600"
+                    class="pointer-events-none">Kepala</text>
 
-                  <path id="svg-cut-brisket" role="button" tabindex="0" aria-label="Sandung lamur atau Brisket (Paha depan)" aria-pressed="false" onclick="selectBeefCut('brisket')" onkeydown="handleSvgKey(event, 'brisket')" d="M122,190 L282,188 L272,226 L138,224 Z" class="beef-zone cursor-pointer" fill="#C9CAAC" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="204" y="211" text-anchor="middle" fill="#1B1714" font-size="12" font-weight="600" class="pointer-events-none">Sandung lamur</text>
+                  <!-- 2. LEHER (Neck) -->
+                  <path id="svg-cut-leher" role="button" tabindex="0" aria-label="Leher Sapi atau Neck"
+                    aria-pressed="false" onclick="selectBeefCut('leher')" onkeydown="handleSvgKey(event, 'leher')"
+                    d="M84,92 L126,90 L122,190 L78,166 L86,110 Z"
+                    class="beef-zone cursor-pointer" fill="#6F6354" stroke="#F6F3EB" stroke-width="3" />
+                  <text x="104" y="138" text-anchor="middle" fill="#F6F3EB" font-size="11" font-weight="600"
+                    class="pointer-events-none">Leher</text>
+                  <text x="104" y="151" text-anchor="middle" fill="#E6DFD5" font-size="9.5"
+                    class="pointer-events-none">Neck</text>
 
-                  <path id="svg-cut-iga" role="button" tabindex="0" aria-label="Iga sapi atau Ribs (Paha depan)" aria-pressed="false" onclick="selectBeefCut('iga')" onkeydown="handleSvgKey(event, 'iga')" d="M226,86 L342,88 L342,188 L226,186 Z" class="beef-zone cursor-pointer" fill="#4E6347" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="284" y="136" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600" class="pointer-events-none">Iga</text>
-                  <text x="284" y="152" text-anchor="middle" fill="#D5DEC9" font-size="11" class="pointer-events-none">Ribs</text>
+                  <!-- 3. SAMPIL (Chuck) -->
+                  <path id="svg-cut-sampil" role="button" tabindex="0" aria-label="Sampil atau Chuck"
+                    aria-pressed="false" onclick="selectBeefCut('sampil')" onkeydown="handleSvgKey(event, 'sampil')"
+                    d="M126,90 L226,86 L226,186 L122,190 Z" class="beef-zone cursor-pointer" fill="#3A4D34"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="175" y="136" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600"
+                    class="pointer-events-none">Sampil</text>
+                  <text x="175" y="152" text-anchor="middle" fill="#D5DEC9" font-size="11"
+                    class="pointer-events-none">Chuck</text>
+
+                  <!-- 4. SANDUNG LAMUR (Brisket) -->
+                  <path id="svg-cut-brisket" role="button" tabindex="0" aria-label="Sandung lamur atau Brisket"
+                    aria-pressed="false" onclick="selectBeefCut('brisket')" onkeydown="handleSvgKey(event, 'brisket')"
+                    d="M122,190 L282,188 L272,226 L138,224 Z" class="beef-zone cursor-pointer" fill="#C9CAAC"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="204" y="211" text-anchor="middle" fill="#1B1714" font-size="12" font-weight="600"
+                    class="pointer-events-none">Sandung lamur</text>
+
+                  <!-- 5. IGA (Ribs) -->
+                  <path id="svg-cut-iga" role="button" tabindex="0" aria-label="Iga sapi atau Ribs"
+                    aria-pressed="false" onclick="selectBeefCut('iga')" onkeydown="handleSvgKey(event, 'iga')"
+                    d="M226,86 L342,88 L342,188 L226,186 Z" class="beef-zone cursor-pointer" fill="#4E6347"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="284" y="136" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600"
+                    class="pointer-events-none">Iga</text>
+                  <text x="284" y="152" text-anchor="middle" fill="#D5DEC9" font-size="11"
+                    class="pointer-events-none">Ribs</text>
 
                   <!-- Belah 4 Divider -->
-                  <line x1="342" y1="70" x2="342" y2="240" stroke="#161210" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5,4" />
+                  <line x1="342" y1="70" x2="342" y2="240" stroke="#161210" stroke-opacity="0.55" stroke-width="1.5"
+                    stroke-dasharray="5,4" />
 
-                  <!-- Hindquarter Zones -->
-                  <path id="svg-cut-sirloin" role="button" tabindex="0" aria-label="Has luar atau Sirloin (Paha belakang)" aria-pressed="false" onclick="selectBeefCut('sirloin')" onkeydown="handleSvgKey(event, 'sirloin')" d="M342,88 L452,86 L452,134 L342,134 Z" class="beef-zone cursor-pointer" fill="#992D2D" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="397" y="115" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600" class="pointer-events-none">Has luar (Sirloin)</text>
+                  <!-- 6. HAS LUAR (Sirloin) - 2 baris atas-bawah -->
+                  <path id="svg-cut-sirloin" role="button" tabindex="0" aria-label="Has luar atau Sirloin"
+                    aria-pressed="false" onclick="selectBeefCut('sirloin')" onkeydown="handleSvgKey(event, 'sirloin')"
+                    d="M342,88 L452,86 L452,134 L342,134 Z" class="beef-zone cursor-pointer" fill="#992D2D"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="397" y="108" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600"
+                    class="pointer-events-none">Has Luar</text>
+                  <text x="397" y="123" text-anchor="middle" fill="#F0DFDB" font-size="10.5"
+                    class="pointer-events-none">Sirloin</text>
 
-                  <path id="svg-cut-tenderloin" role="button" tabindex="0" aria-label="Has dalam atau Tenderloin (Paha belakang)" aria-pressed="true" onclick="selectBeefCut('tenderloin')" onkeydown="handleSvgKey(event, 'tenderloin')" d="M342,134 L452,134 L452,174 L342,174 Z" class="beef-zone cursor-pointer" fill="#7F2020" stroke="#161210" stroke-width="4" />
-                  <text x="397" y="158" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600" class="pointer-events-none">Has dalam (Tenderloin)</text>
+                  <!-- 7. HAS DALAM (Tenderloin) - 2 baris atas-bawah -->
+                  <path id="svg-cut-tenderloin" role="button" tabindex="0" aria-label="Has dalam atau Tenderloin"
+                    aria-pressed="true" onclick="selectBeefCut('tenderloin')"
+                    onkeydown="handleSvgKey(event, 'tenderloin')" d="M342,134 L452,134 L452,176 L342,176 Z"
+                    class="beef-zone cursor-pointer" fill="#7F2020" stroke="#161210" stroke-width="4" />
+                  <text x="397" y="153" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600"
+                    class="pointer-events-none">Has Dalam</text>
+                  <text x="397" y="167" text-anchor="middle" fill="#F0DFDB" font-size="10.5"
+                    class="pointer-events-none">Tenderloin</text>
 
-                  <path id="svg-cut-flank" role="button" tabindex="0" aria-label="Samcan atau Flank (Paha belakang)" aria-pressed="false" onclick="selectBeefCut('flank')" onkeydown="handleSvgKey(event, 'flank')" d="M282,188 L452,174 L452,226 L272,226 Z" class="beef-zone cursor-pointer" fill="#B55B5B" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="366" y="206" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600" class="pointer-events-none">Samcan / Flank</text>
+                  <!-- 8. SAMCAN (Flank) -->
+                  <path id="svg-cut-flank" role="button" tabindex="0" aria-label="Samcan atau Flank"
+                    aria-pressed="false" onclick="selectBeefCut('flank')" onkeydown="handleSvgKey(event, 'flank')"
+                    d="M282,188 L452,176 L452,226 L272,226 Z" class="beef-zone cursor-pointer" fill="#B55B5B"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="366" y="206" text-anchor="middle" fill="#F6F3EB" font-size="12" font-weight="600"
+                    class="pointer-events-none">Samcan / Flank</text>
 
-                  <path id="svg-cut-paha" role="button" tabindex="0" aria-label="Paha belakang, Gandik dan Kelapa" aria-pressed="false" onclick="selectBeefCut('paha')" onkeydown="handleSvgKey(event, 'paha')" d="M452,86 L546,96 C562,118 564,174 548,224 L452,226 Z" class="beef-zone cursor-pointer" fill="#641717" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="504" y="148" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600" class="pointer-events-none">Paha Belakang</text>
-                  <text x="504" y="165" text-anchor="middle" fill="#E6C9C9" font-size="11" class="pointer-events-none">Gandik · Kelapa</text>
+                  <!-- 9. PAHA BELAKANG (Gandik & Kelapa) -->
+                  <path id="svg-cut-paha" role="button" tabindex="0" aria-label="Paha belakang, Gandik dan Kelapa"
+                    aria-pressed="false" onclick="selectBeefCut('paha')" onkeydown="handleSvgKey(event, 'paha')"
+                    d="M452,86 L546,96 C562,118 564,174 548,224 L452,226 Z" class="beef-zone cursor-pointer"
+                    fill="#641717" stroke="#F6F3EB" stroke-width="3" />
+                  <text x="504" y="148" text-anchor="middle" fill="#F6F3EB" font-size="13" font-weight="600"
+                    class="pointer-events-none">Paha Belakang</text>
+                  <text x="504" y="165" text-anchor="middle" fill="#E6C9C9" font-size="11"
+                    class="pointer-events-none">Gandik · Kelapa</text>
 
-                  <!-- Shanks (Sengkel) -->
-                  <path id="svg-cut-sengkel" role="button" tabindex="0" aria-label="Sengkel depan atau Shank" aria-pressed="false" onclick="selectBeefCut('sengkel')" onkeydown="handleSvgKey(event, 'sengkel')" d="M138,224 L208,224 L202,256 L138,256 Z" class="beef-zone cursor-pointer" fill="#869B7E" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="172" y="244" text-anchor="middle" fill="#1B1714" font-size="11" font-weight="600" class="pointer-events-none">Sengkel</text>
+                  <!-- 10. SENGKEL (Shank) -->
+                  <path id="svg-cut-sengkel" role="button" tabindex="0" aria-label="Sengkel depan atau Shank"
+                    aria-pressed="false" onclick="selectBeefCut('sengkel')" onkeydown="handleSvgKey(event, 'sengkel')"
+                    d="M138,224 L208,224 L202,256 L138,256 Z" class="beef-zone cursor-pointer" fill="#869B7E"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="172" y="244" text-anchor="middle" fill="#1B1714" font-size="11" font-weight="600"
+                    class="pointer-events-none">Sengkel</text>
 
-                  <path id="svg-cut-sengkel2" role="button" tabindex="0" aria-label="Sengkel belakang atau Shank" aria-pressed="false" onclick="selectBeefCut('sengkel')" onkeydown="handleSvgKey(event, 'sengkel')" d="M466,225 L538,225 L538,256 L470,256 Z" class="beef-zone cursor-pointer" fill="#869B7E" stroke="#F6F3EB" stroke-width="3" />
-                  <text x="504" y="244" text-anchor="middle" fill="#1B1714" font-size="11" font-weight="600" class="pointer-events-none">Sengkel</text>
+                  <path id="svg-cut-sengkel2" role="button" tabindex="0" aria-label="Sengkel belakang atau Shank"
+                    aria-pressed="false" onclick="selectBeefCut('sengkel')" onkeydown="handleSvgKey(event, 'sengkel')"
+                    d="M466,225 L538,225 L538,256 L470,256 Z" class="beef-zone cursor-pointer" fill="#869B7E"
+                    stroke="#F6F3EB" stroke-width="3" />
+                  <text x="504" y="244" text-anchor="middle" fill="#1B1714" font-size="11" font-weight="600"
+                    class="pointer-events-none">Sengkel</text>
+
+                  <!-- 11. KAKI SAPI (Kikil / Tunjang) -->
+                  <rect id="svg-cut-kaki" role="button" tabindex="0" aria-label="Kaki sapi depan (Kikil dan Tunjang)"
+                    aria-pressed="false" onclick="selectBeefCut('kaki')" onkeydown="handleSvgKey(event, 'kaki')"
+                    x="138" y="256" width="28" height="44" rx="6" class="beef-zone cursor-pointer" fill="#8B7D6B"
+                    stroke="#F6F3EB" stroke-width="2.5" />
+                  <rect id="svg-cut-kaki2" role="button" tabindex="0" aria-label="Kaki sapi depan 2"
+                    aria-pressed="false" onclick="selectBeefCut('kaki')" onkeydown="handleSvgKey(event, 'kaki')"
+                    x="174" y="256" width="26" height="40" rx="6" class="beef-zone cursor-pointer" fill="#9E907D"
+                    stroke="#F6F3EB" stroke-width="2.5" />
+                  <rect id="svg-cut-kaki3" role="button" tabindex="0" aria-label="Kaki sapi belakang (Kikil dan Tunjang)"
+                    aria-pressed="false" onclick="selectBeefCut('kaki')" onkeydown="handleSvgKey(event, 'kaki')"
+                    x="470" y="256" width="28" height="44" rx="6" class="beef-zone cursor-pointer" fill="#8B7D6B"
+                    stroke="#F6F3EB" stroke-width="2.5" />
+                  <rect id="svg-cut-kaki4" role="button" tabindex="0" aria-label="Kaki sapi belakang 2"
+                    aria-pressed="false" onclick="selectBeefCut('kaki')" onkeydown="handleSvgKey(event, 'kaki')"
+                    x="508" y="256" width="28" height="44" rx="6" class="beef-zone cursor-pointer" fill="#9E907D"
+                    stroke="#F6F3EB" stroke-width="2.5" />
+                  <text x="169" y="311" text-anchor="middle" fill="#534A41" font-size="10.5" font-weight="600"
+                    class="pointer-events-none">Kaki / Kikil</text>
+                  <text x="503" y="311" text-anchor="middle" fill="#534A41" font-size="10.5" font-weight="600"
+                    class="pointer-events-none">Kaki / Kikil</text>
+
+                  <!-- 12. BUNTUT SAPI (Oxtail) -->
+                  <path id="svg-cut-buntut" role="button" tabindex="0" aria-label="Buntut Sapi atau Oxtail"
+                    aria-pressed="false" onclick="selectBeefCut('buntut')" onkeydown="handleSvgKey(event, 'buntut')"
+                    d="M554,102 C584,114 598,154 592,216 L578,214 C582,162 572,126 550,118 Z"
+                    class="beef-zone cursor-pointer" fill="#8B7D6B" stroke="#F6F3EB" stroke-width="2.5" />
+                  <text x="606" y="168" text-anchor="middle" fill="#534A41" font-size="10.5" font-weight="600"
+                    class="pointer-events-none">Buntut</text>
                 </svg>
               </div>
 
@@ -304,10 +499,12 @@
             </div>
 
             <!-- Right: Cut Detail Sheet -->
-            <div class="lg:col-span-5 bg-[#F6F3EB] border hairline rounded-xl p-6 flex flex-col justify-between space-y-6">
+            <div
+              class="lg:col-span-5 bg-[#F6F3EB] border hairline rounded-xl p-6 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b hairline">
-                  <span id="cut-quarter-badge" class="text-xs font-semibold text-[#7F2020]">Paha belakang (Hindquarter)</span>
+                  <span id="cut-quarter-badge" class="text-xs font-semibold text-[#7F2020]">Paha belakang
+                    (Hindquarter)</span>
                   <span id="cut-eng" class="font-mono-num text-xs text-[#6C6257]">Tenderloin</span>
                 </div>
 
@@ -330,15 +527,20 @@
 
               <button type="button" onclick="orderSelectedCut()" class="btn-primary h-11 px-5 text-sm w-full">
                 <span>Pesan bagian daging ini</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- COMMITTED SPLIT CONTRAST BAND: FRESH ORDER vs KEMITRAAN BANDAR -->
-      <section class="py-16 sm:py-24 bg-[#F6F3EB]">
+      <!-- =================================================================
+           SECTION 4 (BERANDA): SKEMA PEMESANAN FRESH vs KEMITRAAN BANDAR
+           ================================================================= -->
+      <section id="beranda-skema" class="py-16 sm:py-24 bg-[#F6F3EB]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Panel 1: Pemesanan Fresh -->
@@ -348,25 +550,38 @@
                   Kebutuhan daging sapi fresh untuk acara, katering, atau usaha kuliner
                 </h3>
                 <p class="text-sm sm:text-base text-[#534A41] leading-relaxed">
-                  Kami melayani pemesanan daging sapi segar hasil potong malam di RPH kami, dengan pilihan ambil sendiri di lokasi maupun pengiriman sesuai kesepakatan.
+                  Kami melayani pemesanan daging sapi segar hasil potong malam di RPH kami, dengan pilihan ambil sendiri
+                  di lokasi maupun pengiriman sesuai kesepakatan.
                 </p>
                 <ul class="text-sm text-[#1B1714] space-y-3 pt-2">
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <span>Dipotong malam hari, siap diambil atau dikirim segar keesokan pagi tanpa penyimpanan beku</span>
+                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
+                    <span>Dipotong malam hari, siap diambil atau dikirim segar keesokan pagi tanpa penyimpanan
+                      beku</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <span>Dapat meminta bagian potongan tertentu (Has Dalam, Has Luar, Gandik, Iga, Sandung Lamur, Sengkel)</span>
+                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
+                    <span>Dapat meminta bagian potongan tertentu (Has Dalam, Has Luar, Gandik, Iga, Sandung Lamur,
+                      Sengkel)</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="text-[#3A4D34] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
                     <span>Konfirmasi cepat terhubung langsung ke WhatsApp Admin RPH</span>
                   </li>
                 </ul>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')" class="btn-primary h-11 px-5 text-sm">
+                <button type="button" onclick="navigatePublic('services', 'fresh', 'Daging Fresh')"
+                  class="btn-primary h-11 px-5 text-sm">
                   Isi form pemesanan fresh
                 </button>
                 <button type="button" onclick="navigatePublic('contact')" class="btn-secondary h-11 px-4 text-sm">
@@ -376,31 +591,44 @@
             </div>
 
             <!-- Panel 2: Committed Crimson Kemitraan Bandar -->
-            <div class="bg-[#7F2020] text-[#F6F3EB] rounded-2xl p-7 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_16px_40px_rgba(127,32,32,0.18)]">
+            <div
+              class="bg-[#7F2020] text-[#F6F3EB] rounded-2xl p-7 sm:p-10 flex flex-col justify-between space-y-8 shadow-[0_16px_40px_rgba(127,32,32,0.18)]">
               <div class="space-y-4">
                 <h3 class="font-display text-2xl sm:text-3xl font-semibold text-[#F6F3EB] leading-tight">
                   Kerja sama jangka panjang bagi bandar daging &amp; jasa potong rutin
                 </h3>
                 <p class="text-sm sm:text-base text-[#F0DFDB] leading-relaxed">
-                  PT Halal Thoyyiban Food terbuka untuk kemitraan bersama bandar daging pasar tradisional, baik pembelian sapi potong BX stok feedlot maupun jasa pemotongan sapi milik bandar.
+                  PT Halal Thoyyiban Food terbuka untuk kemitraan bersama bandar daging pasar tradisional, baik
+                  pembelian sapi potong BX stok feedlot maupun jasa pemotongan sapi milik bandar.
                 </p>
                 <ul class="text-sm text-[#F6F3EB] space-y-3 pt-2">
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
-                    <span>Sapi BX (Bull, Steer, Heifer, Cow) lengkap dengan nomor eartag dan berat hidup faktur jalan</span>
+                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
+                    <span>Sapi BX (Bull, Steer, Heifer, Cow) lengkap dengan nomor eartag dan berat hidup faktur
+                      jalan</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
                     <span>Jadwal pemotongan malam teratur dan penimbangan karkas belah 4 transparan</span>
                   </li>
                   <li class="flex items-start gap-2.5">
-                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <span class="text-[#C9CAAC] mt-0.5 shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg></span>
                     <span>Rekap pendataan bulanan tertib dan negosiasi harga fleksibel per mitra</span>
                   </li>
                 </ul>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <button type="button" onclick="navigatePublic('services', 'mitra')" class="h-11 px-5 rounded-lg bg-[#F6F3EB] text-[#7F2020] hover:bg-[#ECE6D9] font-semibold text-sm transition-colors">
+                <button type="button" onclick="navigatePublic('services', 'mitra')"
+                  class="h-11 px-5 rounded-lg bg-[#F6F3EB] text-[#7F2020] hover:bg-[#ECE6D9] font-semibold text-sm transition-colors">
                   Ajukan kemitraan bandar
                 </button>
               </div>
@@ -409,16 +637,22 @@
         </div>
       </section>
 
-      <!-- EDITORIAL ARTICLES PREVIEW -->
-      <section class="py-16 sm:py-24 bg-[#FCFBF7] border-t hairline">
+      <!-- =================================================================
+           SECTION 5 (BERANDA): ARTIKEL & EDUKASI TERBARU
+           ================================================================= -->
+      <section id="beranda-artikel" class="py-16 sm:py-24 bg-[#FCFBF7] border-t hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
             <h2 class="font-display text-3xl sm:text-4xl font-semibold text-[#1B1714] tracking-[-0.02em]">
-              Edukasi perdagingan &amp; dokumentasi kegiatan RPH
+              Artikel &amp; Edukasi
             </h2>
-            <button type="button" onclick="navigatePublic('articles')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7F2020] hover:underline">
+            <button type="button" onclick="navigatePublic('articles')"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7F2020] hover:underline shrink-0">
               <span>Lihat semua artikel</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </button>
           </div>
           <div id="home-articles-preview" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -436,22 +670,44 @@
             Tentang PT Halal Thoyyiban Food &amp; fasilitas RPH
           </h1>
           <p class="text-base text-[#D5CEC3] mt-3 max-w-2xl leading-relaxed">
-            Komitmen kami dalam menjaga tata kelola pemotongan ruminansia besar yang syar'i, higienis, transparan per eartag, dan berstandar ASUH.
+            Komitmen kami dalam menjaga tata kelola pemotongan ruminansia besar yang syar'i, higienis, transparan per
+            eartag, dan berstandar ASUH.
           </p>
         </div>
       </div>
 
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
-        <!-- Sejarah, Visi & Misi + Legalitas -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <!-- Sub-Tab Switcher: Profil & Legalitas vs Galeri Fasilitas -->
+        <div role="tablist" aria-label="Bagian halaman Tentang Kami"
+          class="inline-flex flex-wrap items-center gap-1.5 p-1 bg-[#ECE6D9] rounded-xl">
+          <button type="button" role="tab" aria-selected="true" id="about-tab-profil" onclick="selectAboutTab('profil')"
+            class="h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors">
+            Sejarah, Profil &amp; Legalitas
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="about-tab-galeri" onclick="selectAboutTab('galeri')"
+            class="h-10 px-4 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors">
+            Galeri Fasilitas RPH
+          </button>
+        </div>
+
+        <!-- TAB 1: Sejarah, Visi & Misi + Legalitas -->
+        <div id="about-panel-profil" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-6">
             <div class="space-y-4">
-              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#1B1714]">Sejarah &amp; profil perusahaan</h2>
+              <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#1B1714]">Sejarah &amp; profil perusahaan
+              </h2>
               <p class="text-base text-[#534A41] leading-relaxed">
-                <strong>PT Halal Thoyyiban Food</strong> (pemilik merek dagang terdaftar <strong>Halal Beef®</strong>) didirikan sejak <strong>7 Juni 2007</strong> berdasarkan Akta Notaris Theresia Trisnaning, SH, MKn No. 01 tanggal 7 Juni 2007 dengan persetujuan Menkumham RI No. AHU-54114.AH.01.02 Tahun 2008, serta perubahan terakhir Akta No. 1 tanggal 17 Juli 2022 oleh Notaris Lisa Yonalisa, SH., M.Kn. (SK Kemenkumham RI No. AHU-0050669.AH.01.02 Tahun 2022 tanggal 20 Juli 2022).
+                <strong>PT Halal Thoyyiban Food</strong> (pemilik merek dagang terdaftar <strong>Halal Beef®</strong>)
+                didirikan sejak <strong>7 Juni 2007</strong> berdasarkan Akta Notaris Theresia Trisnaning, SH, MKn No.
+                01 tanggal 7 Juni 2007 dengan persetujuan Menkumham RI No. AHU-54114.AH.01.02 Tahun 2008, serta
+                perubahan terakhir Akta No. 1 tanggal 17 Juli 2022 oleh Notaris Lisa Yonalisa, SH., M.Kn. (SK
+                Kemenkumham RI No. AHU-0050669.AH.01.02 Tahun 2022 tanggal 20 Juli 2022).
               </p>
               <p class="text-base text-[#534A41] leading-relaxed">
-                Didukung pengalaman hampir dua dekade, fasilitas Rumah Potong Hewan (RPH) milik sendiri di Jatiasih, Kota Bekasi, serta tenaga kerja profesional, saat ini kami berfokus pada layanan <strong>jasa pemotongan sapi</strong> (baik dengan sapi BX yang tersedia di RPH maupun sapi milik bandar/pelanggan sendiri) serta <strong>pemesanan daging sapi segar (fresh — by order)</strong>.
+                Didukung pengalaman hampir dua dekade, fasilitas Rumah Potong Hewan (RPH) milik sendiri di Jatiasih,
+                Kota Bekasi, serta tenaga kerja profesional, saat ini kami berfokus pada layanan <strong>jasa pemotongan
+                  sapi</strong> (baik dengan sapi BX yang tersedia di RPH maupun sapi milik bandar/pelanggan sendiri)
+                serta <strong>pemesanan daging sapi segar (fresh — by order)</strong>.
               </p>
             </div>
 
@@ -460,7 +716,8 @@
               <div class="surface-card rounded-2xl p-6 space-y-2.5">
                 <h3 class="font-display text-lg font-semibold text-[#7F2020]">Visi Perusahaan</h3>
                 <p class="text-sm text-[#534A41] leading-relaxed">
-                  Berkomitmen kepada pelanggan untuk menghadirkan produk daging sapi yang berkualitas, higienis, dan menyehatkan sesuai Standar Nasional Indonesia (SNI) dan kaidah halal.
+                  Berkomitmen kepada pelanggan untuk menghadirkan produk daging sapi yang berkualitas, higienis, dan
+                  menyehatkan sesuai Standar Nasional Indonesia (SNI) dan kaidah halal.
                 </p>
               </div>
               <div class="surface-card rounded-2xl p-6 space-y-2.5">
@@ -468,14 +725,16 @@
                 <ul class="text-sm text-[#534A41] space-y-1.5 leading-relaxed">
                   <li>• Menjadi pemasok daging sapi segar berkualitas dengan harga bersaing.</li>
                   <li>• Menjaga mutu pemotongan higienis dan sehat sesuai standar RPH.</li>
-                  <li>• Memberikan pelayanan terbaik serta menjalin kemitraan jangka panjang dengan pelanggan dan pemasok.</li>
+                  <li>• Memberikan pelayanan terbaik serta menjalin kemitraan jangka panjang dengan pelanggan dan
+                    pemasok.</li>
                 </ul>
               </div>
             </div>
 
             <!-- Kapasitas & Standar Sapi -->
             <div class="bg-[#ECE6D9] border hairline rounded-2xl p-6 space-y-4">
-              <h3 class="font-display text-xl font-semibold text-[#1B1714]">Kapasitas sarana milik sendiri &amp; standar sapi</h3>
+              <h3 class="font-display text-xl font-semibold text-[#1B1714]">Kapasitas sarana milik sendiri &amp; standar
+                sapi</h3>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <div class="bg-[#FCFBF7] border hairline rounded-xl p-3.5">
                   <p class="font-mono-num text-xl font-bold text-[#7F2020]">40</p>
@@ -495,7 +754,8 @@
                 </div>
               </div>
               <p class="text-xs text-[#534A41] leading-relaxed">
-                Bekerja sama dengan feedlot dan importir sapi resmi untuk pasokan sapi Australian Commercial Cross (ACC / Brahman Cross) kategori Bull, Steer, Heifer, dan Cow berusia ±3 tahun.
+                Bekerja sama dengan feedlot dan importir sapi resmi untuk pasokan sapi Australian Commercial Cross (ACC
+                / Brahman Cross) kategori Bull, Steer, Heifer, dan Cow berusia ±3 tahun.
               </p>
             </div>
           </div>
@@ -503,70 +763,128 @@
           <!-- 11 Legalitas & Perizinan Resmi -->
           <div class="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7">
             <h3 class="font-display text-xl font-semibold text-[#1B1714] mb-1">Perizinan &amp; legalitas resmi</h3>
-            <p class="text-xs text-[#6C6257] mb-4">Seluruh operasional RPH PT Halal Thoyyiban Food didukung 11 dokumen perizinan aktif:</p>
+            <p class="text-xs text-[#6C6257] mb-4">Seluruh operasional RPH PT Halal Thoyyiban Food didukung 11 dokumen
+              perizinan aktif:</p>
             <ul class="divide-y hairline text-sm">
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="font-semibold text-[#1B1714]">Sertifikat Halal</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="font-semibold text-[#1B1714]">NKV (Nomor Kontrol Veteriner)</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="font-semibold text-[#1B1714]">Izin Operasional RPH</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="font-semibold text-[#1B1714]">Izin Limbah (AMDAL)</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#7F2020]/12 text-[#7F2020] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="font-semibold text-[#1B1714]">Izin Merek / Dagang Halal Beef®</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">NIB (Nomor Induk Berusaha)</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">SK Menteri Hukum &amp; HAM / SK Pengukuhan</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">Izin Mendirikan Bangunan (IMB)</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">Izin Domisili Perusahaan</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">NPWP / Surat Keterangan Terdaftar</span></li>
-              <li class="py-2.5 flex items-center gap-3"><span class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></span><span class="text-[#1B1714]">Tanda Daftar Perusahaan (TDP)</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="font-semibold text-[#1B1714]">Sertifikat Halal</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="font-semibold text-[#1B1714]">NKV (Nomor Kontrol Veteriner)</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="font-semibold text-[#1B1714]">Izin Operasional RPH</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#3A4D34]/12 text-[#3A4D34] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="font-semibold text-[#1B1714]">Izin Limbah (AMDAL)</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#7F2020]/12 text-[#7F2020] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="font-semibold text-[#1B1714]">Izin Merek / Dagang Halal Beef®</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">NIB (Nomor Induk Berusaha)</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">SK Menteri Hukum &amp; HAM / SK Pengukuhan</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">Izin Mendirikan Bangunan (IMB)</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">Izin Domisili Perusahaan</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">NPWP / Surat Keterangan Terdaftar</span></li>
+              <li class="py-2.5 flex items-center gap-3"><span
+                  class="w-5 h-5 rounded bg-[#1B1714]/8 text-[#534A41] flex items-center justify-center shrink-0"><svg
+                    class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg></span><span class="text-[#1B1714]">Tanda Daftar Perusahaan (TDP)</span></li>
             </ul>
           </div>
         </div>
 
-        <!-- Galeri Fasilitas Asli RPH dari Company Profile -->
-        <div class="space-y-6">
+        <!-- TAB 2: Galeri Fasilitas Asli RPH dari Company Profile -->
+        <div id="about-panel-galeri" class="hidden space-y-6">
           <div class="flex flex-wrap items-end justify-between gap-4">
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#1B1714]">Galeri fasilitas asli RPH PT Halal Thoyyiban Food</h2>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-[#1B1714]">Galeri fasilitas asli RPH PT
+              Halal Thoyyiban Food</h2>
             <p class="text-xs text-[#6C6257]">Dokumentasi lapangan fasilitas milik sendiri di Jatiasih, Kota Bekasi</p>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/office-rph.jpg" alt="Kantor Utama RPH PT Halal Thoyyiban Food" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/office-rph.jpg" alt="Kantor Utama RPH PT Halal Thoyyiban Food" loading="lazy"
+                class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Main Office &amp; Area RPH</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Gedung kantor operasional, administrasi pemotongan, dan halaman bongkar muat milik sendiri.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Gedung kantor operasional, administrasi
+                  pemotongan, dan halaman bongkar muat milik sendiri.</p>
               </figcaption>
             </figure>
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/kandang-sapi.jpg" alt="Kandang penampungan sapi berkapasitas 50 ekor" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/kandang-sapi.jpg" alt="Kandang penampungan sapi berkapasitas 50 ekor"
+                loading="lazy" class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Kandang Penampungan (Kapasitas 50 Ekor)</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Kandang beratap dengan ventilasi baik untuk istirahat sapi BX maupun sapi bawaan bandar sebelum dipotong.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Kandang beratap dengan ventilasi baik untuk
+                  istirahat sapi BX maupun sapi bawaan bandar sebelum dipotong.</p>
               </figcaption>
             </figure>
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/kandang-sapi-2.jpg" alt="Sapi potong di kandang RPH PT Halal Thoyyiban Food" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/kandang-sapi-2.jpg" alt="Sapi potong di kandang RPH PT Halal Thoyyiban Food"
+                loading="lazy" class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Seleksi &amp; Istirahat Ternak</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Pemeriksaan kondisi ternak dan pencatatan nomor eartag sebelum memasuki jadwal pemotongan malam.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Pemeriksaan kondisi ternak dan pencatatan nomor
+                  eartag sebelum memasuki jadwal pemotongan malam.</p>
               </figcaption>
             </figure>
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/karkas-pentirisan.jpg" alt="Area pentirisan karkas RPH" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/karkas-pentirisan.jpg" alt="Area pentirisan karkas RPH" loading="lazy"
+                class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Area Pentirisan Karkas</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Rel gantung karkas higienis untuk proses pentirisan setelah penyembelihan sesuai syariat Islam.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Rel gantung karkas higienis untuk proses
+                  pentirisan setelah penyembelihan sesuai syariat Islam.</p>
               </figcaption>
             </figure>
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/karkas-quartering.jpg" alt="Proses pembelahan karkas belah 4 (Quartering)" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/karkas-quartering.jpg" alt="Proses pembelahan karkas belah 4 (Quartering)"
+                loading="lazy" class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Karkas Belah 4 (Quartering)</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Pembelahan karkas menjadi 4 paha (Depan Kanan/Kiri &amp; Belakang Kanan/Kiri) yang siap ditimbang transparan.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Pembelahan karkas menjadi 4 paha (Depan
+                  Kanan/Kiri &amp; Belakang Kanan/Kiri) yang siap ditimbang transparan.</p>
               </figcaption>
             </figure>
             <figure class="surface-card rounded-xl overflow-hidden">
-              <img src="assets/img/compro/ruang-penanganan.jpg" alt="Ruang penanganan dan meja stainless steel RPH" loading="lazy" class="w-full h-52 object-cover border-b hairline" />
+              <img src="assets/img/compro/ruang-penanganan.jpg" alt="Ruang penanganan dan meja stainless steel RPH"
+                loading="lazy" class="w-full h-52 object-cover border-b hairline" />
               <figcaption class="p-4">
                 <h3 class="text-sm font-semibold text-[#1B1714]">Ruang Penanganan &amp; Peralatan Stainless</h3>
-                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Dilengkapi meja kerja stainless steel, timbangan karkas, dan sarana sanitasi berstandar NKV.</p>
+                <p class="text-xs text-[#534A41] mt-1 leading-relaxed">Dilengkapi meja kerja stainless steel, timbangan
+                  karkas, dan sarana sanitasi berstandar NKV.</p>
               </figcaption>
             </figure>
           </div>
@@ -575,124 +893,134 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-- PAGE 3: LAYANAN, PEMESANAN FRESH & KEMITRAAN                        -->
+    <!-- PAGE 3: LAYANAN, PEMESANAN DAGING SEGAR & KEMITRAAN RPH             -->
     <!-- =================================================================== -->
     <div id="pub-page-services" class="pub-page">
       <div class="bg-[#161210] text-[#F6F3EB] py-14 sm:py-16 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 class="font-display text-3xl sm:text-5xl font-semibold tracking-[-0.02em] max-w-3xl">
-            Layanan RPH, pemesanan daging fresh &amp; kemitraan bandar
+            Pemesanan Daging Segar &amp; Kemitraan RPH
           </h1>
           <p class="text-base text-[#D5CEC3] mt-3 max-w-2xl leading-relaxed">
-            Isi formulir di bawah ini untuk memesan daging sapi segar, menjadwalkan jasa pemotongan, membeli sapi BX, atau mengajukan kemitraan bandar rutin.
+            Pilih formulir yang sesuai: pemesanan daging sapi segar untuk acara, katering &amp; HOREKA, atau pengajuan kemitraan pemotongan bagi bandar pasar tradisional maupun perusahaan (B2B / suplai supermarket).
           </p>
         </div>
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: Ringkasan Layanan -->
+          <!-- Left: Panduan Memilih Form -->
           <div class="lg:col-span-5 space-y-5">
             <div class="surface-card rounded-2xl p-6 space-y-4">
-              <h2 class="font-display text-xl font-semibold text-[#1B1714]">Ketentuan &amp; alur pemesanan</h2>
-              <ol class="space-y-3.5 text-sm text-[#534A41]">
-                <li class="flex items-start gap-3">
-                  <span class="font-mono-num text-xs font-semibold w-6 h-6 rounded-md bg-[#7F2020]/10 text-[#7F2020] flex items-center justify-center shrink-0 mt-0.5">1</span>
-                  <span>Lengkapi formulir pemesanan daging fresh atau pengajuan kemitraan di sebelah kanan.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-mono-num text-xs font-semibold w-6 h-6 rounded-md bg-[#7F2020]/10 text-[#7F2020] flex items-center justify-center shrink-0 mt-0.5">2</span>
-                  <span>Data langsung masuk ke sistem administrasi RPH dan Anda mendapat nomor referensi pesanan.</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="font-mono-num text-xs font-semibold w-6 h-6 rounded-md bg-[#7F2020]/10 text-[#7F2020] flex items-center justify-center shrink-0 mt-0.5">3</span>
-                  <span>Konfirmasi ketersediaan, jadwal potong malam, dan pengiriman melalui WhatsApp Admin.</span>
-                </li>
-              </ol>
+              <h2 class="font-display text-xl font-semibold text-[#1B1714]">Panduan memilih formulir</h2>
+              <div class="space-y-4 text-sm text-[#534A41]">
+                <div class="p-4 rounded-xl bg-[#F6F3EB] border hairline space-y-1">
+                  <p class="font-semibold text-[#7F2020]">1. Pemesanan Daging Segar &amp; HOREKA</p>
+                  <p class="text-xs leading-relaxed">Untuk pemesanan daging sapi segar (satuan kg) bagi rumah tangga, hajatan, katering, rumah makan, hotel, restoran, dan kafe.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-[#F6F3EB] border hairline space-y-1">
+                  <p class="font-semibold text-[#3A4D34]">2. Kemitraan RPH &amp; Jasa Potong (Bandar / B2B)</p>
+                  <p class="text-xs leading-relaxed">Untuk bandar daging pasar tradisional (beli sapi BX + potong atau jasa potong sapi sendiri) maupun perusahaan/distributor yang ingin kerja sama pemotongan untuk suplai supermarket &amp; modern market.</p>
+                </div>
+              </div>
             </div>
 
             <div class="bg-[#ECE6D9] border hairline rounded-2xl p-6 space-y-3">
               <h3 class="font-display text-lg font-semibold text-[#1B1714]">Catatan cakupan layanan saat ini</h3>
               <p class="text-sm text-[#534A41] leading-relaxed">
-                Saat ini kami berfokus pada layanan pemotongan sapi ruminansia besar, penyediaan sapi BX, dan daging sapi segar berdasarkan pesanan (fresh by order). Produk olahan (sosis/bakso) dan kemasan ritel beku belum tersedia.
+                Saat ini PT Halal Thoyyiban Food berfokus pada layanan Rumah Potong Hewan (jasa potong dengan sapi BX di RPH maupun sapi milik sendiri) dan pemesanan daging sapi segar. Produk olahan dan daging chilled kemasan ritel belum tersedia.
               </p>
             </div>
           </div>
 
           <!-- Right: Interactive Dual Form -->
           <div class="lg:col-span-7 surface-card rounded-2xl p-6 sm:p-8">
-            <div role="tablist" aria-label="Pilih formulir layanan" class="grid grid-cols-2 gap-1.5 p-1 bg-[#ECE6D9] rounded-xl mb-6">
-              <button type="button" role="tab" aria-selected="true" id="pub-tab-fresh" onclick="selectPubForm('fresh')" class="min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors">
-                Pesan Daging Fresh / Jasa Potong
+            <div role="tablist" aria-label="Pilih formulir layanan"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 p-1 bg-[#ECE6D9] rounded-xl mb-6">
+              <button type="button" role="tab" aria-selected="true" id="pub-tab-fresh" onclick="selectPubForm('fresh')"
+                class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors">
+                Daging Segar &amp; HOREKA
               </button>
-              <button type="button" role="tab" aria-selected="false" id="pub-tab-mitra" onclick="selectPubForm('mitra')" class="min-h-[42px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors">
-                Ajukan Kemitraan Bandar
+              <button type="button" role="tab" aria-selected="false" id="pub-tab-mitra" onclick="selectPubForm('mitra')"
+                class="min-h-[44px] px-3 rounded-lg text-xs sm:text-sm font-semibold text-[#534A41] hover:text-[#1B1714] transition-colors">
+                Kemitraan Bandar &amp; Perusahaan (B2B)
               </button>
             </div>
 
             <!-- Selected Cut Chip -->
-            <div id="selected-cut-chip" class="hidden mb-5 px-3.5 py-2.5 rounded-lg bg-[#7F2020]/8 border border-[#7F2020]/25 flex items-center justify-between gap-2 text-xs">
-              <span class="text-[#1B1714]">Bagian pilihan dari diagram: <strong id="selected-cut-chip-text" class="text-[#7F2020]"></strong></span>
-              <button type="button" onclick="clearSelectedCutChip()" class="text-[#7F2020] font-semibold hover:underline">Hapus</button>
+            <div id="selected-cut-chip"
+              class="hidden mb-5 px-3.5 py-2.5 rounded-lg bg-[#7F2020]/8 border border-[#7F2020]/25 flex items-center justify-between gap-2 text-xs">
+              <span class="text-[#1B1714]">Bagian pilihan dari diagram: <strong id="selected-cut-chip-text"
+                  class="text-[#7F2020]"></strong></span>
+              <button type="button" onclick="clearSelectedCutChip()"
+                class="text-[#7F2020] font-semibold hover:underline">Hapus</button>
             </div>
 
             <!-- Confirmation Card -->
-            <div id="pub-confirmation-card" class="hidden rounded-xl bg-[#F6F3EB] border border-[#3A4D34]/35 p-6 space-y-5">
+            <div id="pub-confirmation-card"
+              class="hidden rounded-xl bg-[#F6F3EB] border border-[#3A4D34]/35 p-6 space-y-5">
               <div class="flex items-start gap-3">
                 <span class="w-9 h-9 rounded-lg bg-[#3A4D34] text-[#F6F3EB] flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
                 </span>
                 <div>
-                  <h3 id="conf-heading" class="font-display text-xl font-semibold text-[#1B1714]">Pesanan berhasil dicatat</h3>
-                  <p class="text-xs text-[#534A41] mt-1">Nomor referensi: <span id="conf-ref" class="font-mono-num font-semibold text-[#7F2020]"></span></p>
+                  <h3 id="conf-heading" class="font-display text-xl font-semibold text-[#1B1714]">Pesanan berhasil
+                    dicatat</h3>
+                  <p class="text-xs text-[#534A41] mt-1">Nomor referensi: <span id="conf-ref"
+                      class="font-mono-num font-semibold text-[#7F2020]"></span></p>
                 </div>
               </div>
               <dl id="conf-summary" class="space-y-2 text-sm border-y hairline py-4"></dl>
               <div class="flex flex-wrap items-center gap-3">
-                <a id="conf-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-sage h-11 px-5 text-sm">
+                <a id="conf-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                  class="btn-sage h-11 px-5 text-sm">
                   Lanjutkan konfirmasi ke WhatsApp
                 </a>
                 <button type="button" onclick="resetPublicConfirmation()" class="btn-secondary h-11 px-4 text-sm">
-                  Buat pesanan lain
+                  Buat pengajuan lain
                 </button>
               </div>
             </div>
 
-            <!-- Form 1: Pesan Daging Fresh / Jasa Potong -->
+            <!-- Form 1: Pemesanan Daging Segar & HOREKA -->
             <form id="form-pub-fresh" onsubmit="handlePubFreshSubmit(event)" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pf-name" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nama Lengkap / Usaha *</label>
-                  <input id="pf-name" type="text" required placeholder="Contoh: Katering Bu Sari" class="ui-input" />
+                  <label for="pf-name" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nama Lengkap / Nama Usaha *</label>
+                  <input id="pf-name" type="text" required placeholder="Contoh: Katering Bu Sari / Resto Nusantara" class="ui-input" />
                 </div>
                 <div>
                   <label for="pf-kontak" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nomor WhatsApp / Kontak *</label>
-                  <input id="pf-kontak" type="tel" required placeholder="0812-xxxx-xxxx" class="ui-input font-mono-num" />
+                  <input id="pf-kontak" type="tel" required placeholder="0812-xxxx-xxxx"
+                    class="ui-input font-mono-num" />
                 </div>
               </div>
 
               <div>
-                <label for="pf-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Alamat Lengkap *</label>
-                <input id="pf-alamat" type="text" required placeholder="Nama jalan, kelurahan, kecamatan" class="ui-input" />
+                <label for="pf-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Alamat Lengkap / Lokasi Usaha *</label>
+                <input id="pf-alamat" type="text" required placeholder="Nama jalan, kelurahan, kecamatan, kota"
+                  class="ui-input" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pf-jenis" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Jenis Kebutuhan *</label>
+                  <label for="pf-jenis" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Kategori Pemesan *</label>
                   <select id="pf-jenis" class="ui-input">
-                    <option value="Daging Fresh">Daging Segar (Fresh — By Order)</option>
-                    <option value="Jasa Potong">Jasa Pemotongan (Sapi Sendiri)</option>
-                    <option value="Beli Sapi BX + Potong">Beli Sapi BX + Jasa Potong</option>
+                    <option value="Daging Fresh (Acara / Perorangan)">Daging Segar — Perorangan / Acara / Hajatan</option>
+                    <option value="Katering / Rumah Makan">Daging Segar — Katering / Rumah Makan</option>
+                    <option value="Kemitraan HOREKA">Suplai Daging Segar — HOREKA (Hotel / Restoran / Kafe)</option>
                   </select>
                 </div>
                 <div>
-                  <label for="pf-qty" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Estimasi Jumlah &amp; Tanggal *</label>
-                  <input id="pf-qty" type="text" required placeholder="Contoh: 25 kg, 28 Des pagi" class="ui-input" />
+                  <label for="pf-qty" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Estimasi Jumlah (kg) &amp; Tanggal *</label>
+                  <input id="pf-qty" type="text" required placeholder="Contoh: 25 kg, 28 Des pagi (atau rutin/minggu)" class="ui-input" />
                 </div>
               </div>
 
               <div>
-                <label for="pf-ket" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Keterangan Pengambilan *</label>
+                <label for="pf-ket" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Metode Pengambilan *</label>
                 <select id="pf-ket" class="ui-input">
                   <option value="Ambil Sendiri">Ambil Sendiri di Lokasi RPH</option>
                   <option value="Kirim">Kirim ke Alamat Pemesan</option>
@@ -700,50 +1028,56 @@
               </div>
 
               <div>
-                <label for="pf-note" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Catatan Tambahan (Opsional)</label>
-                <textarea id="pf-note" rows="3" placeholder="Permintaan bagian daging tertentu, jam pengambilan, dll." class="ui-input"></textarea>
+                <label for="pf-note" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Catatan / Permintaan Bagian Daging (Opsional)</label>
+                <textarea id="pf-note" rows="3" placeholder="Sebutkan bagian daging yang diinginkan (Has Dalam, Gandik, Iga, dll.), jadwal rutin, atau catatan lain."
+                  class="ui-input"></textarea>
               </div>
 
               <button type="submit" class="btn-primary h-12 px-6 text-sm w-full">
-                Kirim pesanan ke Admin RPH
+                Kirim pesanan daging segar
               </button>
             </form>
 
-            <!-- Form 2: Kemitraan Bandar -->
+            <!-- Form 2: Kemitraan Bandar Pasar Tradisional & Perusahaan (B2B / Supermarket) -->
             <form id="form-pub-mitra" onsubmit="handlePubMitraSubmit(event)" class="hidden space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pm-name" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nama Calon Mitra / Usaha *</label>
-                  <input id="pm-name" type="text" required placeholder="Contoh: UD Daging Barokah" class="ui-input" />
+                  <label for="pm-name" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nama PIC / Usaha / Perusahaan *</label>
+                  <input id="pm-name" type="text" required placeholder="Contoh: UD Daging Barokah / PT Pangan Makmur" class="ui-input" />
                 </div>
                 <div>
                   <label for="pm-kontak" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Nomor WhatsApp / Kontak *</label>
-                  <input id="pm-kontak" type="tel" required placeholder="0812-xxxx-xxxx" class="ui-input font-mono-num" />
+                  <input id="pm-kontak" type="tel" required placeholder="0812-xxxx-xxxx"
+                    class="ui-input font-mono-num" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="pm-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Alamat / Lokasi Pasar *</label>
-                  <input id="pm-alamat" type="text" required placeholder="Contoh: Pasar Induk Blok C" class="ui-input" />
+                  <label for="pm-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Lokasi Pasar / Alamat Perusahaan *</label>
+                  <input id="pm-alamat" type="text" required placeholder="Contoh: Pasar Induk Bekasi / Kawasan Industri"
+                    class="ui-input" />
                 </div>
                 <div>
-                  <label for="pm-jenis" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Jenis Kemitraan *</label>
+                  <label for="pm-jenis" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Jenis Kemitraan / Segmen Usaha *</label>
                   <select id="pm-jenis" class="ui-input">
-                    <option value="Bandar Daging">Bandar Daging (Sapi BX + Potong)</option>
-                    <option value="Jasa Potong Rutin">Jasa Potong Rutin (Sapi Sendiri)</option>
-                    <option value="Lainnya">Kerja Sama Lainnya</option>
+                    <option value="Bandar Pasar Tradisional (Sapi BX + Potong)">Bandar Pasar Tradisional — Sapi BX + Jasa Potong</option>
+                    <option value="Bandar Pasar Tradisional (Jasa Potong Sapi Sendiri)">Bandar Pasar Tradisional — Jasa Potong Sapi Sendiri</option>
+                    <option value="Perusahaan / Suplai Supermarket (B2B)">Perusahaan / Suplai Supermarket &amp; Modern Market (B2B)</option>
+                    <option value="Distributor / HOREKA Skala Besar">Distributor / Kemitraan HOREKA Skala Besar</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="pm-pesan" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Pesan / Estimasi Kebutuhan Mingguan</label>
-                <textarea id="pm-pesan" rows="3" placeholder="Sebutkan perkiraan jumlah ekor per minggu dan jadwal potong yang diinginkan." class="ui-input"></textarea>
+                <label for="pm-pesan" class="block text-xs font-semibold text-[#1B1714] mb-1.5">Estimasi Kebutuhan (Ekor/Minggu) &amp; Detail Kerja Sama</label>
+                <textarea id="pm-pesan" rows="3"
+                  placeholder="Sebutkan perkiraan jumlah ekor per minggu, rencana jadwal potong, atau kebutuhan dokumen legalitas (Halal/NKV) untuk suplai."
+                  class="ui-input"></textarea>
               </div>
 
               <button type="submit" class="btn-sage h-12 px-6 text-sm w-full">
-                Kirim pengajuan kemitraan
+                Kirim pengajuan kemitraan RPH
               </button>
             </form>
           </div>
@@ -761,7 +1095,8 @@
             Artikel edukasi &amp; berita kegiatan RPH
           </h1>
           <p class="text-base text-[#D5CEC3] mt-3 max-w-2xl leading-relaxed">
-            Pengetahuan seputar sapi Brahman Cross, standar karkas belah 4, ciri daging sehat, serta dokumentasi kunjungan resmi di PT Halal Thoyyiban Food.
+            Pengetahuan seputar sapi Brahman Cross, standar karkas belah 4, ciri daging sehat, serta dokumentasi
+            kunjungan resmi di PT Halal Thoyyiban Food.
           </p>
         </div>
       </div>
@@ -769,11 +1104,18 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" data-acat="all" onclick="filterArticles('all')" class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors">Semua kategori</button>
-            <button type="button" data-acat="edukasi" onclick="filterArticles('edukasi')" class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#FCFBF7] text-[#534A41] border hairline hover:text-[#1B1714] transition-colors">Ilmu perdagingan &amp; persapian</button>
-            <button type="button" data-acat="kunjungan" onclick="filterArticles('kunjungan')" class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#FCFBF7] text-[#534A41] border hairline hover:text-[#1B1714] transition-colors">Berita, kunjungan &amp; dokumentasi</button>
+            <button type="button" data-acat="all" onclick="filterArticles('all')"
+              class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#7F2020] text-[#F6F3EB] transition-colors">Semua
+              kategori</button>
+            <button type="button" data-acat="edukasi" onclick="filterArticles('edukasi')"
+              class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#FCFBF7] text-[#534A41] border hairline hover:text-[#1B1714] transition-colors">Ilmu
+              perdagingan &amp; persapian</button>
+            <button type="button" data-acat="kunjungan" onclick="filterArticles('kunjungan')"
+              class="acat-btn h-9 px-4 rounded-lg text-xs font-semibold bg-[#FCFBF7] text-[#534A41] border hairline hover:text-[#1B1714] transition-colors">Berita,
+              kunjungan &amp; dokumentasi</button>
           </div>
-          <p class="text-xs text-[#6C6257] tabular">Menampilkan <span id="pub-art-count" class="font-semibold text-[#1B1714]">0</span> artikel tayang</p>
+          <p class="text-xs text-[#6C6257] tabular">Menampilkan <span id="pub-art-count"
+              class="font-semibold text-[#1B1714]">0</span> artikel tayang</p>
         </div>
 
         <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
@@ -790,7 +1132,8 @@
             Kontak &amp; lokasi RPH
           </h1>
           <p class="text-base text-[#D5CEC3] mt-3 max-w-2xl leading-relaxed">
-            Hubungi tim administrasi kami untuk koordinasi jadwal potong malam, pemesanan daging segar, atau kunjungan survei fasilitas.
+            Hubungi tim administrasi kami untuk koordinasi jadwal potong malam, pemesanan daging segar, atau kunjungan
+            survei fasilitas.
           </p>
         </div>
       </div>
@@ -822,10 +1165,15 @@
               </div>
               <div class="pt-4 border-t hairline space-y-2.5">
                 <h2 class="font-display text-lg font-semibold text-[#1B1714]">Kontak Resmi</h2>
-                <p class="text-sm text-[#534A41]">WhatsApp Admin: <a href="https://wa.me/6289671276224" target="_blank" rel="noopener noreferrer" class="font-mono-num font-semibold text-[#7F2020] hover:underline">0896-7127-6224</a></p>
-                <p class="text-sm text-[#534A41]">Email Resmi: <a href="mailto:halalthoyyibanfood88@gmail.com" class="font-mono-num font-semibold text-[#1B1714] hover:underline">halalthoyyibanfood88@gmail.com</a></p>
+                <p class="text-sm text-[#534A41]">WhatsApp Admin: <a href="https://wa.me/6289671276224" target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-mono-num font-semibold text-[#7F2020] hover:underline">0896-7127-6224</a></p>
+                <p class="text-sm text-[#534A41]">Email Resmi: <a href="mailto:halalthoyyibanfood88@gmail.com"
+                    class="font-mono-num font-semibold text-[#1B1714] hover:underline">halalthoyyibanfood88@gmail.com</a>
+                </p>
                 <div class="pt-2">
-                  <a href="https://wa.me/6289671276224?text=Halo%20Admin%20PT%20Halal%20Thoyyiban%20Food%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20RPH." target="_blank" rel="noopener noreferrer" class="btn-sage h-11 px-5 text-sm w-full">
+                  <a href="https://wa.me/6289671276224?text=Halo%20Admin%20PT%20Halal%20Thoyyiban%20Food%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20RPH."
+                    target="_blank" rel="noopener noreferrer" class="btn-sage h-11 px-5 text-sm w-full">
                     Chat WhatsApp Admin RPH
                   </a>
                 </div>
@@ -835,16 +1183,21 @@
 
           <div class="lg:col-span-7 surface-card rounded-2xl overflow-hidden flex flex-col justify-between">
             <div class="aspect-[16/10] bg-[#ECE6D9] border-b hairline overflow-hidden">
-              <img src="assets/img/compro/office-rph-2.jpg" alt="Lokasi Gedung Utama RPH PT Halal Thoyyiban Food di Jatiasih, Kota Bekasi" class="w-full h-full object-cover" />
+              <img src="assets/img/compro/office-rph-2.jpg"
+                alt="Lokasi Gedung Utama RPH PT Halal Thoyyiban Food di Jatiasih, Kota Bekasi"
+                class="w-full h-full object-cover" />
             </div>
             <div class="p-6 sm:p-7 flex flex-wrap items-center justify-between gap-4">
               <div class="space-y-1 max-w-md">
-                <h3 class="font-display text-lg font-semibold text-[#1B1714]">Akses Lokasi RPH Jatirasa, Jatiasih — Bekasi</h3>
+                <h3 class="font-display text-lg font-semibold text-[#1B1714]">Akses Lokasi RPH Jatirasa, Jatiasih —
+                  Bekasi</h3>
                 <p class="text-xs text-[#534A41] leading-relaxed">
-                  Dekat Gerbang Tol Jatiasih melalui Jl. Swatantra 4 atau Jl. Wibawa Mukti 2, mendukung akses truk pengiriman ternak maupun pengambilan daging segar.
+                  Dekat Gerbang Tol Jatiasih melalui Jl. Swatantra 4 atau Jl. Wibawa Mukti 2, mendukung akses truk
+                  pengiriman ternak maupun pengambilan daging segar.
                 </p>
               </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Jatirasa+Jatiasih+Kota+Bekasi+PT+Halal+Thoyyiban+Food" target="_blank" rel="noopener noreferrer" class="btn-primary h-10 px-4 text-xs sm:text-sm shrink-0">
+              <a href="https://www.google.com/maps/search/?api=1&query=Jatirasa+Jatiasih+Kota+Bekasi+PT+Halal+Thoyyiban+Food"
+                target="_blank" rel="noopener noreferrer" class="btn-primary h-10 px-4 text-xs sm:text-sm shrink-0">
                 Buka di Google Maps
               </a>
             </div>
@@ -861,32 +1214,36 @@
         <div class="md:col-span-5 space-y-4">
           <img src="assets/img/logo-white.png" alt="Logo Halal Beef" class="h-12 w-auto object-contain" />
           <p class="text-sm text-[#AAA196] leading-relaxed max-w-sm">
-            PT Halal Thoyyiban Food — Rumah Potong Hewan ruminansia besar berstandar Halal BPJPH, NKV, JULEHA, dan prinsip ASUH.
+            PT Halal Thoyyiban Food — Rumah Potong Hewan ruminansia besar berstandar Halal BPJPH, NKV, JULEHA, dan
+            prinsip ASUH.
           </p>
         </div>
 
         <div class="md:col-span-3 space-y-3">
           <h3 class="font-display text-sm font-semibold text-[#F6F3EB]">Navigasi</h3>
           <ul class="space-y-2 text-sm">
-            <li><button type="button" onclick="navigatePublic('home')" class="hover:text-[#F6F3EB] transition-colors">Beranda</button></li>
-            <li><button type="button" onclick="navigatePublic('about')" class="hover:text-[#F6F3EB] transition-colors">Tentang &amp; Fasilitas</button></li>
-            <li><button type="button" onclick="navigatePublic('services')" class="hover:text-[#F6F3EB] transition-colors">Layanan &amp; Pemesanan</button></li>
-            <li><button type="button" onclick="navigatePublic('articles')" class="hover:text-[#F6F3EB] transition-colors">Artikel &amp; Berita</button></li>
-            <li><button type="button" onclick="navigatePublic('contact')" class="hover:text-[#F6F3EB] transition-colors">Kontak &amp; Lokasi</button></li>
+            <li><button type="button" onclick="navigatePublic('home')"
+                class="hover:text-[#F6F3EB] transition-colors">Beranda</button></li>
+            <li><button type="button" onclick="navigatePublic('about')"
+                class="hover:text-[#F6F3EB] transition-colors">Tentang &amp; Fasilitas</button></li>
+            <li><button type="button" onclick="navigatePublic('services')"
+                class="hover:text-[#F6F3EB] transition-colors">Layanan &amp; Pemesanan</button></li>
+            <li><button type="button" onclick="navigatePublic('articles')"
+                class="hover:text-[#F6F3EB] transition-colors">Artikel &amp; Berita</button></li>
+            <li><button type="button" onclick="navigatePublic('contact')"
+                class="hover:text-[#F6F3EB] transition-colors">Kontak &amp; Lokasi</button></li>
           </ul>
         </div>
 
         <div class="md:col-span-4 space-y-3">
-          <h3 class="font-display text-sm font-semibold text-[#F6F3EB]">Portal Internal Perusahaan</h3>
+          <h3 class="font-display text-sm font-semibold text-[#F6F3EB]">Hubungi &amp; Lokasi RPH</h3>
           <p class="text-xs text-[#AAA196] leading-relaxed">
-            Sistem pencatatan karkas eartag belah 4, laporan bendahara, publikasi humas, dan pemantauan owner.
+            Kel. Jatirasa, Kec. Jatiasih, Kota Bekasi, Jawa Barat.<br />
+            WhatsApp: <a href="https://wa.me/6289671276224" target="_blank" rel="noopener noreferrer"
+              class="text-[#F6F3EB] hover:underline font-mono-num">0896-7127-6224</a><br />
+            Email: <a href="mailto:halalthoyyibanfood88@gmail.com"
+              class="text-[#F6F3EB] hover:underline">halalthoyyibanfood88@gmail.com</a>
           </p>
-          <div class="pt-1">
-            <a href="login.html" class="btn-ghost-dark h-10 px-4 text-xs">
-              <span>Masuk ke Portal Internal Staf</span>
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -898,12 +1255,20 @@
   </footer>
 
   <!-- ARTICLE READER MODAL -->
-  <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="am-title" onclick="handleModalBackdrop(event)" class="no-print fixed inset-0 z-50 hidden bg-[#161210]/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="surface-card rounded-2xl max-w-2xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)] max-h-[88vh] flex flex-col">
+  <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="am-title"
+    onclick="handleModalBackdrop(event)"
+    class="no-print fixed inset-0 z-50 hidden bg-[#161210]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      class="surface-card rounded-2xl max-w-2xl w-full overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.35)] max-h-[88vh] flex flex-col">
       <div class="relative h-56 sm:h-64 bg-[#ECE6D9] shrink-0">
-        <img id="am-img" src="assets/img/brahman-hero.jpg" alt="Foto sampul artikel" class="w-full h-full object-cover" />
-        <button type="button" onclick="closeArticleModal()" aria-label="Tutup artikel" id="am-close-btn" class="absolute top-3 right-3 w-10 h-10 rounded-lg bg-[#161210]/85 text-[#F6F3EB] flex items-center justify-center hover:bg-[#7F2020] transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <img id="am-img" src="assets/img/brahman-hero.jpg" alt="Foto sampul artikel"
+          class="w-full h-full object-cover" />
+        <button type="button" onclick="closeArticleModal()" aria-label="Tutup artikel" id="am-close-btn"
+          class="absolute top-3 right-3 w-10 h-10 rounded-lg bg-[#161210]/85 text-[#F6F3EB] flex items-center justify-center hover:bg-[#7F2020] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
         </button>
       </div>
       <div class="p-6 sm:p-7 space-y-3 overflow-y-auto">
@@ -912,7 +1277,8 @@
           <span id="am-date" class="font-mono-num text-[#6C6257]"></span>
         </div>
         <h3 id="am-title" class="font-display text-2xl font-semibold text-[#1B1714] leading-snug"></h3>
-        <p id="am-body" class="text-sm sm:text-base text-[#1B1714] leading-relaxed whitespace-pre-line pt-4 border-t hairline"></p>
+        <p id="am-body"
+          class="text-sm sm:text-base text-[#1B1714] leading-relaxed whitespace-pre-line pt-4 border-t hairline"></p>
       </div>
     </div>
   </div>
@@ -920,4 +1286,5 @@
   <script src="assets/js/store.js"></script>
   <script src="assets/js/public.js"></script>
 </body>
+
 </html>
