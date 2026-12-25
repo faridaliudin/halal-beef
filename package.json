@@ -1,0 +1,15 @@
+{
+  "name": "halal-thoyyiban-rph-web",
+  "version": "2.0.0",
+  "description": "Website Publik & Sistem Manajemen Internal RPH PT Halal Thoyyiban Food (Node.js + SQLite untuk STB & Cloudflare Tunnel)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "backup": "node server/backup.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "private": true
+}

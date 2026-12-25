@@ -1,0 +1,56 @@
+================================================================================
+DAFTAR AKUN LOGIN PORTAL INTERNAL RPH
+PT HALAL THOYYIBAN FOOD
+================================================================================
+
+CATATAN KEAMANAN:
+- File ini HANYA untuk dokumentasi internal pengelola/manajemen.
+- Server secara otomatis memblokir akses publik HTTP ke file ini.
+- Segera ubah kata sandi bawaan melalui menu "Pengguna & Audit" menggunakan
+  akun Super Admin atau Owner sebelum website dipublikasikan ke domain resmi.
+
+--------------------------------------------------------------------------------
+DAFTAR 5 AKUN BAWAAN (DEFAULT)
+--------------------------------------------------------------------------------
+
+1. SUPER ADMIN (Pengelola Website)
+   Username : superadmin
+   Password : superadmin123
+   Akses    : Penuh seluruh modul (Data Pemotongan Input & Rekap, Keuangan,
+              Mitra Bandar, Pesanan & Kemitraan, Artikel & Berita, serta
+              Pengguna & Audit).
+
+2. ADMIN OPERASIONAL
+   Username : admin
+   Password : admin123
+   Akses    : Ringkasan, Data Pemotongan (Input & Rekap), Mitra Bandar
+              (Tambah & Daftar), Pesanan & Kemitraan (Input Manual & Daftar),
+              serta Artikel & Berita (Tulis & Daftar).
+
+3. BENDAHARA
+   Username : bendahara
+   Password : bendahara123
+   Akses    : Ringkasan Keuangan, Keuangan & Tagihan (Rekap per Mitra &
+              Verifikasi Pembayaran), Rekap Data Pemotongan (baca + ubah
+              status bayar), dan Daftar Mitra Bandar (baca).
+
+4. HUMAS & MEDIA
+   Username : humas
+   Password : humas123
+   Akses    : Ringkasan, Artikel & Berita (Tulis & Daftar + Upload Foto),
+              Pesanan & Kemitraan (Input Manual & Daftar), serta Daftar
+              Mitra Bandar (baca).
+
+5. OWNER (Pemilik Perusahaan)
+   Username : owner
+   Password : owner123
+   Akses    : Penuh eksekutif seluruh modul termasuk Keuangan, Pengguna & Audit,
+              serta ubah kata sandi akun staf.
+
+--------------------------------------------------------------------------------
+URL AKSES LOKAL (SAAT MENJALANKAN: node server/index.js)
+--------------------------------------------------------------------------------
+- Website Publik  : http://localhost:3000
+- Login Staf      : http://localhost:3000/login.html
+- Dashboard Staf  : http://localhost:3000/dashboard.html
+================================================================================
