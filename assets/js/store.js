@@ -5,7 +5,7 @@
 (function (window) {
   "use strict";
 
-  const WA_ADMIN_NUMBER = "6281200000000";
+  const WA_ADMIN_NUMBER = "6289671276224";
   const DEFAULT_HERO_IMG = "assets/img/brahman-hero.jpg";
   const DEFAULT_CUTS_IMG = "assets/img/beef-cuts.jpg";
   const DEFAULT_PASTURE_IMG = "assets/img/brahman-pasture.jpg";
