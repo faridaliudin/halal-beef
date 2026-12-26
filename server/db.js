@@ -60,9 +60,11 @@ function initDatabase(dbPath) {
     CREATE TABLE IF NOT EXISTS bandar_partners (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       nama TEXT NOT NULL,
-      jam TEXT NOT NULL,
+      kategori TEXT NOT NULL DEFAULT 'Bandar Daging Pasar Tradisional',
+      jam TEXT NOT NULL DEFAULT '-',
       alamat TEXT NOT NULL,
       wa TEXT NOT NULL DEFAULT '',
+      note TEXT NOT NULL DEFAULT '-',
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
 
@@ -121,6 +123,7 @@ function initDatabase(dbPath) {
       jenis TEXT NOT NULL,
       pesan TEXT NOT NULL DEFAULT '-',
       status TEXT NOT NULL DEFAULT 'Baru',
+      converted_partner_id INTEGER DEFAULT NULL,
       date TEXT NOT NULL,
       created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
     );
@@ -188,6 +191,21 @@ function migrateSchemaIfNeeded(db) {
     db.exec("ALTER TABLE carcass_records ADD COLUMN paid_amount INTEGER NOT NULL DEFAULT 0;");
     db.exec("UPDATE carcass_records SET paid_amount = harga_sapi + biaya_potong WHERE pay_status = 'Lunas';");
   }
+
+  // 3. Ensure bandar_partners has kategori and note columns
+  const mitraCols = db.prepare("PRAGMA table_info(bandar_partners)").all().map((c) => c.name);
+  if (!mitraCols.includes("kategori")) {
+    db.exec("ALTER TABLE bandar_partners ADD COLUMN kategori TEXT NOT NULL DEFAULT 'Bandar Daging Pasar Tradisional';");
+  }
+  if (!mitraCols.includes("note")) {
+    db.exec("ALTER TABLE bandar_partners ADD COLUMN note TEXT NOT NULL DEFAULT '-';");
+  }
+
+  // 4. Ensure partnership_inquiries has converted_partner_id column
+  const inqCols = db.prepare("PRAGMA table_info(partnership_inquiries)").all().map((c) => c.name);
+  if (!inqCols.includes("converted_partner_id")) {
+    db.exec("ALTER TABLE partnership_inquiries ADD COLUMN converted_partner_id INTEGER DEFAULT NULL;");
+  }
 }
 
 function seedInitialData(db) {
@@ -227,12 +245,12 @@ function seedInitialData(db) {
 
   const mitraCount = db.prepare("SELECT COUNT(*) AS c FROM bandar_partners").get().c;
   if (mitraCount === 0) {
-    const insertMitra = db.prepare("INSERT INTO bandar_partners (nama, jam, alamat, wa) VALUES (?, ?, ?, ?)");
+    const insertMitra = db.prepare("INSERT INTO bandar_partners (nama, kategori, jam, alamat, wa, note) VALUES (?, ?, ?, ?, ?, ?)");
     const rows = [
-      ["H. Ridwan (Pasar Induk)", "00.30 WIB", "Los Daging Blok B, Pasar Induk", "0812-8801-4420"],
-      ["Bpk. Hendra (Pasar Baru)", "01.15 WIB", "Pasar Baru Timur No. 14", "0813-4410-9102"],
-      ["Bandar Jaya Makmur", "02.00 WIB", "Jl. Raya Pasar Lama KM 4", "0815-9921-3308"],
-      ["UD Daging Berkah", "02.45 WIB", "Pasar Sentral Blok D", "0857-2201-7715"]
+      ["H. Ridwan (Pasar Induk)", "Bandar Daging Pasar Tradisional", "00.30 WIB", "Los Daging Blok B, Pasar Induk", "0812-8801-4420", "Rutin potong sapi BX 2–3 ekor per malam"],
+      ["Bpk. Hendra (Pasar Baru)", "Bandar Daging Pasar Tradisional", "01.15 WIB", "Pasar Baru Timur No. 14", "0813-4410-9102", "Pembayaran tempo H+3"],
+      ["Bandar Jaya Makmur", "Bandar Daging Pasar Tradisional", "02.00 WIB", "Jl. Raya Pasar Lama KM 4", "0815-9921-3308", "Jasa potong sapi bawaan sendiri"],
+      ["UD Daging Berkah", "Bandar Daging Pasar Tradisional", "02.45 WIB", "Pasar Sentral Blok D", "0857-2201-7715", "Ambil karkas belah 4 sapi Heifer/Steer"]
     ];
     for (const r of rows) insertMitra.run(...r);
   }

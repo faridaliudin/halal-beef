@@ -147,7 +147,8 @@ textarea:focus-visible {
 }
 
 /* Form Controls */
-.ui-input {
+.ui-input,
+.ui-textarea {
   width: 100%;
   min-height: 40px;
   padding: 8px 12px;
@@ -161,21 +162,30 @@ textarea:focus-visible {
   transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out);
 }
 
-.ui-input::placeholder {
+.ui-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder {
   color: #7D7368;
 }
 
-.ui-input:hover:not(:disabled) {
+.ui-input:hover:not(:disabled),
+.ui-textarea:hover:not(:disabled) {
   border-color: rgba(27, 23, 20, 0.30);
 }
 
-.ui-input:focus {
+.ui-input:focus,
+.ui-textarea:focus {
   outline: none;
   border-color: var(--crimson);
   box-shadow: 0 0 0 3px rgba(127, 32, 32, 0.14);
 }
 
-.ui-input:disabled {
+.ui-input:disabled,
+.ui-textarea:disabled {
   background-color: #F3F2EE;
   color: #7D7368;
   cursor: not-allowed;
@@ -415,6 +425,51 @@ abbr[title] {
 
 .fin-hidden {
   display: none !important;
+}
+
+/* Mobile & Tablet Field Ergonomics (HP & Tablet di Lapangan RPH) */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 1023px) {
+  /* Mencegah auto-zoom di iOS Safari & memperbesar area sentuh (min 44px) */
+  .ui-input,
+  .ui-textarea,
+  select.ui-input {
+    font-size: 16px;
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  .sidebar-link,
+  .sidebar-parent {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 15px;
+  }
+
+  .sidebar-sublink {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 639px) {
+  #toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-sage {
+    min-height: 42px;
+  }
 }
 
 /* Print Rules */

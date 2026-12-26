@@ -26,9 +26,14 @@
   let editingStockId = null;
   let editingCarcassId = null;
   let editingMitraId = null;
+  let promotingInquiryId = null;
   let editingOrderId = null;
   let editingArticleId = null;
   let editingUserId = null;
+  let activeOrdersTab = "orders";
+  let calYear = null;
+  let calMonth = null; // 0-indexed (0..11)
+  let calSelectedDate = null;
   let uploadedArticlePhotoUrl = "";
   let lastBatchDate = HTF.todayISO();
 
@@ -218,6 +223,9 @@
     const avgRend = totalLive > 0 ? ((totalKarkas / totalLive) * 100).toFixed(1) : "0.0";
     const pubArt = state.articles.filter(function (a) { return a.status === "published"; }).length;
     const openOrders = state.freshOrders.filter(function (o) { return o.status !== "Selesai"; }).length;
+    const bandarCount = state.mitraList.filter(function (m) { return (m.kategori || "").includes("Bandar"); }).length;
+    const nonBandarCount = state.mitraList.length - bandarCount;
+    const mitraSub = nonBandarCount > 0 ? (bandarCount + " Bandar · " + nonBandarCount + " HOREKA/B2B") : "Mitra aktif terdaftar di RPH";
 
     let cards = [];
     if (session.role === "humas") {
@@ -229,24 +237,24 @@
       ];
     } else if (session.role === "bendahara") {
       cards = [
-        { label: "Total Nilai Tagihan", value: HTF.formatRp(totalTagihan), sub: state.karkasData.length + " transaksi pemotongan", accent: "text-[#1B1714]" },
+        { label: "Total Pemotongan", value: state.karkasData.length + " ekor", sub: totalKarkas.toFixed(1) + " kg (rendemen " + avgRend + "%)", accent: "text-[#7F2020]" },
+        { label: "Mitra Terdaftar", value: state.mitraList.length + " mitra", sub: mitraSub, accent: "text-[#1B1714]" },
         { label: "Total Terbayar / Masuk", value: HTF.formatRp(totalPaid), sub: "Termasuk pelunasan & DP", accent: "text-[#3A4D34]" },
-        { label: "Sisa Piutang", value: HTF.formatRp(totalPiutang), sub: state.karkasData.filter(function (x) { return x.payStatus !== "Lunas"; }).length + " tagihan belum lunas", accent: "text-[#7F2020]" },
-        { label: "Mitra Bandar Aktif", value: state.mitraList.length + " mitra", sub: "Terdaftar di RPH", accent: "text-[#1B1714]" }
+        { label: "Sisa Piutang", value: HTF.formatRp(totalPiutang), sub: state.karkasData.filter(function (x) { return x.payStatus !== "Lunas"; }).length + " tagihan belum lunas", accent: "text-[#7F2020]" }
       ];
     } else if (session.role === "admin") {
       cards = [
-        { label: "Stok Sapi BX Tersedia", value: availStock + " ekor", sub: "Siap potong di kandang", accent: "text-[#3A4D34]" },
+        { label: "Stok Sapi BX Tersedia", value: availStock + " ekor", sub: cutStock + " sudah dipotong", accent: "text-[#3A4D34]" },
         { label: "Total Pemotongan", value: state.karkasData.length + " ekor", sub: totalKarkas.toFixed(1) + " kg (rendemen " + avgRend + "%)", accent: "text-[#7F2020]" },
-        { label: "Mitra Bandar Aktif", value: state.mitraList.length + " mitra", sub: "Jadwal potong malam", accent: "text-[#1B1714]" },
+        { label: "Mitra Terdaftar", value: state.mitraList.length + " mitra", sub: mitraSub, accent: "text-[#1B1714]" },
         { label: "Pesanan & Kemitraan", value: state.freshOrders.length + " / " + state.partnerships.length, sub: openOrders + " pesanan aktif", accent: "text-[#1B1714]" }
       ];
     } else {
       cards = [
         { label: "Stok Sapi BX Tersedia", value: availStock + " ekor", sub: cutStock + " sudah dipotong", accent: "text-[#3A4D34]" },
-        { label: "Total Karkas Belah 4", value: totalKarkas.toFixed(1) + " kg", sub: state.karkasData.length + " ekor · rendemen " + avgRend + "%", accent: "text-[#7F2020]" },
-        { label: "Terbayar / Piutang", value: HTF.formatRp(totalPaid), sub: "Piutang: " + HTF.formatRp(totalPiutang), accent: "text-[#1B1714]" },
-        { label: "Pesanan & Artikel", value: openOrders + " / " + pubArt, sub: "Pesanan aktif · Artikel tayang", accent: "text-[#1B1714]" }
+        { label: "Total Pemotongan & Karkas", value: state.karkasData.length + " ekor", sub: totalKarkas.toFixed(1) + " kg · rendemen " + avgRend + "%", accent: "text-[#7F2020]" },
+        { label: "Mitra Terdaftar", value: state.mitraList.length + " mitra", sub: mitraSub, accent: "text-[#1B1714]" },
+        { label: "Pesanan & Artikel", value: openOrders + " / " + pubArt, sub: state.partnerships.length + " pengajuan kemitraan", accent: "text-[#1B1714]" }
       ];
     }
 
@@ -260,7 +268,7 @@
       );
     }).join("");
 
-    // Donut Chart Infographic
+    // Donut Chart Infographic — Fokus Jenis Sapi yang Dipotong (kecuali Humas: Artikel)
     const donutWrap = document.getElementById("overview-donut-wrap");
     const donutTitle = document.getElementById("donut-chart-title");
     if (session.role === "humas") {
@@ -269,22 +277,28 @@
         { label: "Tayang", value: pubArt, color: "#3A4D34" },
         { label: "Takedown / Draft", value: state.articles.length - pubArt, color: "#C9CAAC" }
       ], state.articles.length, "Artikel");
-    } else if (perms.canSeeFinancial) {
-      donutTitle.textContent = "Infografis Status Pembayaran";
-      const cLunas = state.karkasData.filter(function (x) { return x.payStatus === "Lunas"; }).length;
-      const cDp = state.karkasData.filter(function (x) { return x.payStatus === "DP / Sebagian"; }).length;
-      const cBelum = state.karkasData.filter(function (x) { return x.payStatus === "Belum Dibayar"; }).length;
-      donutWrap.innerHTML = buildDonutSvg([
-        { label: "Lunas", value: cLunas, color: "#3A4D34" },
-        { label: "DP / Sebagian", value: cDp, color: "#B88428" },
-        { label: "Belum Dibayar", value: cBelum, color: "#7F2020" }
-      ], state.karkasData.length, "Transaksi");
     } else {
-      donutTitle.textContent = "Infografis Ketersediaan Stok Sapi BX";
-      donutWrap.innerHTML = buildDonutSvg([
-        { label: "Tersedia di Kandang", value: availStock, color: "#3A4D34" },
-        { label: "Sudah Dipotong", value: cutStock, color: "#7F2020" }
-      ], state.stockList.length, "Ekor BX");
+      donutTitle.textContent = "Komposisi Jenis Sapi yang Dipotong";
+      const breedMap = {};
+      state.karkasData.forEach(function (r) {
+        const key = (r.jenis || "Lainnya").trim();
+        breedMap[key] = (breedMap[key] || 0) + 1;
+      });
+      const palette = ["#7F2020", "#3A4D34", "#B88428", "#4A6B7C", "#8B7D6B", "#A24936"];
+      const breedEntries = Object.keys(breedMap)
+        .map(function (k) { return { label: k, value: breedMap[k] }; })
+        .sort(function (a, b) { return b.value - a.value; });
+      const segments = breedEntries.length
+        ? breedEntries.map(function (item, idx) { return { label: item.label, value: item.value, color: palette[idx % palette.length] }; })
+        : [{ label: "Belum ada pemotongan", value: 0, color: "#ECE6D9" }];
+      donutWrap.innerHTML = buildDonutSvg(segments, state.karkasData.length, "Ekor");
+    }
+
+    // Kalender Rekap Pemotongan Harian
+    const calCard = document.getElementById("overview-calendar-card");
+    if (calCard) {
+      calCard.classList.toggle("hidden", session.role === "humas");
+      if (session.role !== "humas") renderSlaughterCalendar();
     }
 
     // Horizontal Bar Infographic
@@ -337,6 +351,161 @@
     }).join("") || '<p class="py-4 text-[#6C6257]">Belum ada aktivitas tercatat.</p>';
   }
 
+  // Interactive Daily Slaughter Calendar on Overview
+  function initCalendarStateIfNeeded() {
+    if (calYear !== null && calMonth !== null && calSelectedDate) return;
+    const latest = state.karkasData.length ? state.karkasData[0].date : HTF.todayISO();
+    const parts = String(latest || HTF.todayISO()).split("-");
+    const y = parseInt(parts[0], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    if (!isNaN(y) && !isNaN(m)) {
+      calYear = y;
+      calMonth = m;
+      calSelectedDate = latest;
+    } else {
+      const now = new Date();
+      calYear = now.getFullYear();
+      calMonth = now.getMonth();
+      calSelectedDate = HTF.todayISO();
+    }
+  }
+
+  window.changeCalendarMonth = function (delta) {
+    initCalendarStateIfNeeded();
+    const dt = new Date(calYear, calMonth + delta, 1);
+    calYear = dt.getFullYear();
+    calMonth = dt.getMonth();
+    renderSlaughterCalendar();
+  };
+
+  window.selectCalendarDate = function (isoDate) {
+    calSelectedDate = isoDate;
+    renderSlaughterCalendar();
+  };
+
+  function renderSlaughterCalendar() {
+    initCalendarStateIfNeeded();
+    const grid = document.getElementById("cal-days-grid");
+    const labelEl = document.getElementById("cal-month-label");
+    const detailEl = document.getElementById("cal-day-detail");
+    if (!grid || !labelEl || !detailEl) return;
+
+    const monthDate = new Date(calYear, calMonth, 1);
+    labelEl.textContent = monthDate.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+
+    // Group karkas records by ISO date
+    const byDate = {};
+    state.karkasData.forEach(function (r) {
+      if (!r.date) return;
+      if (!byDate[r.date]) byDate[r.date] = [];
+      byDate[r.date].push(r);
+    });
+
+    const firstWeekday = monthDate.getDay(); // 0=Sun..6=Sat
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const pad2 = function (n) { return String(n).padStart(2, "0"); };
+
+    let cellsHtml = "";
+    for (let i = 0; i < firstWeekday; i++) {
+      cellsHtml += '<div class="h-14 rounded-lg bg-[#F3F2EE]/40"></div>';
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const iso = calYear + "-" + pad2(calMonth + 1) + "-" + pad2(day);
+      const recs = byDate[iso] || [];
+      const count = recs.length;
+      const isSelected = iso === calSelectedDate;
+      const btnClass = isSelected
+        ? "bg-[#7F2020] text-[#F6F3EB] border-[#7F2020] shadow-xs"
+        : count > 0
+          ? "bg-[#7F2020]/6 text-[#1B1714] border-[#7F2020]/25 hover:bg-[#7F2020]/12"
+          : "bg-white text-[#534A41] border-[#1B1714]/10 hover:bg-[#F3F2EE]";
+
+      cellsHtml +=
+        '<button type="button" onclick="selectCalendarDate(\'' + iso + '\')" class="h-12 sm:h-14 p-1 sm:p-1.5 rounded-lg border text-left flex flex-col justify-between transition ' + btnClass + '">' +
+          '<span class="font-mono-num text-xs font-semibold leading-none">' + day + "</span>" +
+          (count > 0
+            ? '<span class="font-mono-num text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded self-start leading-none ' + (isSelected ? "bg-white/20 text-[#F6F3EB]" : "bg-[#7F2020] text-[#F6F3EB]") + '">' + count + '<span class="hidden sm:inline"> ekor</span></span>'
+            : '<span class="text-[10px] opacity-35 leading-none">-</span>') +
+        "</button>";
+    }
+    grid.innerHTML = cellsHtml;
+
+    // Render Selected Date Detail Panel
+    const selRecs = byDate[calSelectedDate] || [];
+    const selDt = new Date(calSelectedDate + "T00:00:00");
+    const selLabel = isNaN(selDt)
+      ? calSelectedDate
+      : selDt.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+    if (!selRecs.length) {
+      detailEl.innerHTML =
+        '<div>' +
+          '<p class="text-[11px] font-semibold text-[#6C6257]">Detail Tanggal Terpilih</p>' +
+          '<h3 class="text-sm font-bold text-[#1B1714] mt-0.5">' + HTF.escapeHtml(selLabel) + "</h3>" +
+        "</div>" +
+        '<div class="rounded-lg border border-dashed border-[#1B1714]/15 bg-white p-6 text-center space-y-1.5">' +
+          '<p class="text-xs font-semibold text-[#1B1714]">Tidak ada pemotongan tercatat</p>' +
+          '<p class="text-xs text-[#6C6257]">Pilih tanggal bertanda jumlah ekor pada kalender untuk melihat rincian jenis sapi &amp; mitra.</p>' +
+        "</div>";
+      return;
+    }
+
+    let dayKg = 0;
+    const jenisCount = {};
+    const mitraSet = {};
+    selRecs.forEach(function (r) {
+      dayKg += r.dk + r.dkiri + r.bk + r.bkiri;
+      const j = (r.jenis || "Lainnya").trim();
+      jenisCount[j] = (jenisCount[j] || 0) + 1;
+      mitraSet[r.bandar] = true;
+    });
+
+    const jenisChips = Object.keys(jenisCount).map(function (j) {
+      return '<span class="px-2 py-0.5 rounded bg-[#3A4D34]/12 text-[#3A4D34] text-[11px] font-semibold">' + jenisCount[j] + " " + HTF.escapeHtml(j) + "</span>";
+    }).join("");
+
+    const rowsHtml = selRecs.map(function (r) {
+      const tk = (r.dk + r.dkiri + r.bk + r.bkiri).toFixed(1);
+      return (
+        '<div class="p-3 rounded-lg bg-white border border-[#1B1714]/10 flex items-center justify-between gap-3 text-xs">' +
+          '<div class="min-w-0">' +
+            '<p class="font-semibold text-[#1B1714] truncate">' + HTF.escapeHtml(r.bandar) + "</p>" +
+            '<p class="text-[#6C6257] mt-0.5"><span class="font-mono-num text-[#7F2020] font-semibold">' + HTF.escapeHtml(r.eartag) + "</span> · " + HTF.escapeHtml(r.jenis) + "</p>" +
+          "</div>" +
+          '<div class="text-right shrink-0">' +
+            '<p class="font-mono-num font-bold text-[#1B1714]">' + tk + " kg</p>" +
+            '<p class="text-[11px] text-[#6C6257]">' + HTF.escapeHtml(r.service) + "</p>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    detailEl.innerHTML =
+      '<div>' +
+        '<p class="text-[11px] font-semibold text-[#6C6257]">Detail Pemotongan Harian</p>' +
+        '<h3 class="text-sm font-bold text-[#1B1714] mt-0.5">' + HTF.escapeHtml(selLabel) + "</h3>" +
+      "</div>" +
+      '<div class="grid grid-cols-3 gap-2.5">' +
+        '<div class="rounded-lg bg-white border border-[#1B1714]/10 p-3">' +
+          '<p class="text-[11px] text-[#6C6257]">Dipotong</p>' +
+          '<p class="font-mono-num text-base font-bold text-[#7F2020] mt-0.5">' + selRecs.length + " ekor</p>" +
+        "</div>" +
+        '<div class="rounded-lg bg-white border border-[#1B1714]/10 p-3">' +
+          '<p class="text-[11px] text-[#6C6257]">Total Karkas</p>' +
+          '<p class="font-mono-num text-base font-bold text-[#1B1714] mt-0.5">' + dayKg.toFixed(1) + " kg</p>" +
+        "</div>" +
+        '<div class="rounded-lg bg-white border border-[#1B1714]/10 p-3">' +
+          '<p class="text-[11px] text-[#6C6257]">Mitra</p>' +
+          '<p class="font-mono-num text-base font-bold text-[#3A4D34] mt-0.5">' + Object.keys(mitraSet).length + " mitra</p>" +
+        "</div>" +
+      "</div>" +
+      '<div class="flex flex-wrap items-center gap-1.5">' +
+        '<span class="text-[11px] font-semibold text-[#6C6257] mr-1">Jenis Sapi:</span>' + jenisChips +
+      "</div>" +
+      '<div class="space-y-2 max-h-60 overflow-y-auto pr-0.5">' + rowsHtml + "</div>";
+  }
+
   // =========================================================================
   // 2. STOK SAPI BX (CRUD + AUTO-SYNC)
   // =========================================================================
@@ -353,15 +522,6 @@
     ].map(function (k) {
       return '<div class="surface-admin rounded-xl p-4"><p class="text-xs font-medium text-[#6C6257]">' + k.l + '</p><p class="font-mono-num text-xl font-bold mt-1 ' + k.c + '">' + k.v + "</p></div>";
     }).join("");
-
-    // Sync dropdown in Input Data Pemotongan
-    const picker = document.getElementById("et-stock-picker");
-    if (picker) {
-      picker.innerHTML = '<option value="">-- Pilih stok BX tersedia (' + avail.length + ' ekor) --</option>' +
-        avail.map(function (s) {
-          return '<option value="' + s.id + '">' + HTF.escapeHtml(s.eartag) + " · " + HTF.escapeHtml(s.jenis) + " (" + s.liveWeight + " kg — " + HTF.escapeHtml(s.feedlot) + ")</option>";
-        }).join("");
-    }
 
     const rows = filter === "all" ? state.stockList : state.stockList.filter(function (s) { return s.status === filter; });
     const tbody = document.getElementById("stock-table-body");
@@ -455,16 +615,48 @@
   };
 
   // =========================================================================
-  // 3. DATA PEMOTONGAN (OPERASIONAL ONLY — AUTO-SYNC DENGAN STOK BX)
+  // 3. DATA PEMOTONGAN (OPERASIONAL ONLY — KETIK KODE EARTAG AUTO-SYNC BX)
   // =========================================================================
-  window.applySelectedStock = function () {
-    const id = Number(document.getElementById("et-stock-picker").value);
-    if (!id) return;
-    const s = state.stockList.find(function (x) { return x.id === id; });
-    if (!s) return;
-    document.getElementById("et-code").value = s.eartag;
-    document.getElementById("et-jenis-bx").value = s.jenis;
-    document.getElementById("et-live").value = s.liveWeight;
+  window.lookupStockByEartag = function () {
+    const srv = document.getElementById("et-service").value;
+    const statusEl = document.getElementById("et-stock-match-status");
+    const code = (document.getElementById("et-code").value || "").trim();
+
+    if (srv !== "Sapi BX") {
+      if (statusEl) statusEl.classList.add("hidden");
+      updateLiveCalc();
+      return;
+    }
+
+    if (statusEl) statusEl.classList.remove("hidden");
+    if (!code) {
+      statusEl.className = "rounded-lg bg-[#F3F2EE] border border-[#1B1714]/10 px-3.5 py-2.5 text-xs text-[#534A41]";
+      statusEl.textContent = "Ketik kode eartag sapi BX yang tersedia di kandang — jenis sapi dan berat hidup akan terisi otomatis jika kode cocok.";
+      updateLiveCalc();
+      return;
+    }
+
+    const match = state.stockList.find(function (s) {
+      return s.eartag.toLowerCase() === code.toLowerCase();
+    });
+
+    if (match && match.status === "Tersedia") {
+      document.getElementById("et-jenis-bx").value = match.jenis;
+      document.getElementById("et-live").value = match.liveWeight;
+      statusEl.className = "rounded-lg bg-[#3A4D34]/10 border border-[#3A4D34]/30 px-3.5 py-2.5 text-xs text-[#2B3A27] flex flex-wrap items-center justify-between gap-2";
+      statusEl.innerHTML =
+        '<span><strong class="font-mono-num">' + HTF.escapeHtml(match.eartag) + "</strong> ditemukan di Stok Sapi BX Tersedia: " +
+        "<strong>" + HTF.escapeHtml(match.jenis) + "</strong> · <strong class=\"font-mono-num\">" + match.liveWeight + " kg</strong> · " +
+        HTF.escapeHtml(match.feedlot) + "</span>" +
+        '<span class="font-semibold text-[#3A4D34]">Jenis &amp; berat hidup terisi otomatis</span>';
+    } else if (match && match.status === "Sudah Dipotong") {
+      statusEl.className = "rounded-lg bg-[#8A5A19]/12 border border-[#8A5A19]/30 px-3.5 py-2.5 text-xs text-[#714912]";
+      statusEl.innerHTML = 'Kode <strong class="font-mono-num">' + HTF.escapeHtml(match.eartag) + "</strong> tercatat sudah berstatus <strong>Sudah Dipotong</strong> di data stok.";
+    } else {
+      statusEl.className = "rounded-lg bg-[#7F2020]/8 border border-[#7F2020]/25 px-3.5 py-2.5 text-xs text-[#7F2020]";
+      statusEl.innerHTML = 'Kode <strong class="font-mono-num">' + HTF.escapeHtml(code) + "</strong> tidak ditemukan di stok sapi BX tersedia. Pastikan nomor eartag sudah benar atau cek menu Daftar Stok Sapi BX.";
+    }
+
     updateLiveCalc();
   };
 
@@ -472,20 +664,21 @@
     const srv = document.getElementById("et-service").value;
     const bxSel = document.getElementById("et-jenis-bx");
     const manIn = document.getElementById("et-jenis-manual");
-    const pickerWrap = document.getElementById("stock-picker-wrap");
+    const statusEl = document.getElementById("et-stock-match-status");
     const codeIn = document.getElementById("et-code");
     if (srv === "Jasa Potong Saja") {
       bxSel.classList.add("hidden");
       manIn.classList.remove("hidden");
       manIn.required = true;
-      pickerWrap.classList.add("hidden");
+      if (statusEl) statusEl.classList.add("hidden");
       if (!codeIn.value) codeIn.value = "Sapi Bawaan Bandar";
     } else {
       bxSel.classList.remove("hidden");
       manIn.classList.add("hidden");
       manIn.required = false;
-      pickerWrap.classList.remove("hidden");
+      if (statusEl) statusEl.classList.remove("hidden");
       if (codeIn.value === "Sapi Bawaan Bandar") codeIn.value = "";
+      lookupStockByEartag();
     }
   };
 
@@ -859,17 +1052,114 @@
   };
 
   // =========================================================================
-  // 5. MITRA BANDAR (FULL CRUD)
+  // 5. MITRA (ANTREAN CALON MITRA + FULL CRUD KATEGORI & CATATAN)
   // =========================================================================
-  function renderMitra() {
-    document.getElementById("mitra-count-label").textContent = state.mitraList.length;
-    document.getElementById("mitra-table-body").innerHTML = state.mitraList.map(function (m) {
+  function mapInquiryJenisToKategori(jenis) {
+    const j = String(jenis || "").toLowerCase();
+    if (j.includes("horeka") || j.includes("restoran") || j.includes("hotel") || j.includes("katering")) {
+      return "HOREKA (Hotel, Restoran, Kafe)";
+    }
+    if (j.includes("perusahaan") || j.includes("supermarket") || j.includes("b2b") || j.includes("suplai")) {
+      return "Perusahaan / Suplai Supermarket";
+    }
+    if (j.includes("bandar") || j.includes("pasar")) {
+      return "Bandar Daging Pasar Tradisional";
+    }
+    return "Kemitraan Lainnya";
+  }
+
+  function renderPendingMitraQueue() {
+    const pending = state.partnerships.filter(function (p) {
+      return p.status === "Menjadi Mitra" && !p.convertedPartnerId;
+    });
+    const countEl = document.getElementById("pending-mitra-count");
+    if (countEl) {
+      countEl.textContent = pending.length + " menunggu";
+      countEl.className = "font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md shrink-0 " +
+        (pending.length > 0 ? "bg-[#7F2020]/10 text-[#7F2020]" : "bg-[#3A4D34]/12 text-[#3A4D34]");
+    }
+    const listEl = document.getElementById("pending-mitra-queue-body");
+    if (!listEl) return;
+    listEl.innerHTML = pending.length ? pending.map(function (p) {
+      const isSelected = promotingInquiryId === p.id;
+      return (
+        '<div class="p-4 transition ' + (isSelected ? "bg-[#3A4D34]/8" : "hover:bg-[#FAF9F6]") + '">' +
+          '<div class="flex items-start justify-between gap-3">' +
+            '<div class="min-w-0 space-y-1">' +
+              '<div class="flex items-center gap-2 flex-wrap">' +
+                '<span class="font-mono-num text-[11px] font-semibold text-[#7F2020]">' + HTF.escapeHtml(p.ref) + "</span>" +
+                '<span class="font-mono-num text-[11px] text-[#6C6257]">' + HTF.escapeHtml(p.date) + "</span>" +
+              "</div>" +
+              '<p class="text-sm font-bold text-[#1B1714] leading-snug">' + HTF.escapeHtml(p.nama) + "</p>" +
+              '<span class="inline-block px-2 py-0.5 rounded bg-[#ECE6D9] text-[#534A41] text-[11px] font-semibold">' + HTF.escapeHtml(p.jenis) + "</span>" +
+            "</div>" +
+            '<button type="button" onclick="promoteInquiryToMitra(' + p.id + ')" class="shrink-0 h-8 px-3 rounded-lg text-xs font-semibold ' + (isSelected ? "btn-sage" : "btn-primary") + '">' +
+              (isSelected ? "Sedang Diisi" : "← Isi ke Form") +
+            "</button>" +
+          "</div>" +
+          '<div class="mt-2.5 pt-2.5 border-t border-[#1B1714]/8 text-xs space-y-1">' +
+            '<p class="text-[#534A41]"><span class="font-mono-num font-medium text-[#1B1714]">' + HTF.escapeHtml(p.kontak) + "</span> · " + HTF.escapeHtml(p.alamat) + "</p>" +
+            '<p class="text-[#6C6257] leading-relaxed">' + HTF.escapeHtml(p.pesan) + "</p>" +
+          "</div>" +
+        "</div>"
+      );
+    }).join("") : (
+      '<div class="p-6 text-center space-y-2">' +
+        '<p class="text-xs font-semibold text-[#1B1714]">Antrean kosong</p>' +
+        '<p class="text-xs text-[#6C6257] leading-relaxed">Pengajuan kemitraan yang statusnya diubah menjadi <strong>Menjadi Mitra</strong> di menu <em>Daftar Pesanan &amp; Kemitraan</em> akan otomatis tampil di sini.</p>' +
+      "</div>"
+    );
+  }
+
+  window.promoteInquiryToMitra = function (inquiryId) {
+    if (!perms.canWriteMitra) return;
+    const p = state.partnerships.find(function (x) { return x.id === inquiryId; });
+    if (!p) return;
+    editingMitraId = null;
+    promotingInquiryId = p.id;
+    document.getElementById("mitra-form-title").textContent = "Daftarkan Calon Mitra — " + p.nama;
+    document.getElementById("m-name").value = p.nama;
+    document.getElementById("m-kategori").value = mapInquiryJenisToKategori(p.jenis);
+    document.getElementById("m-jam").value = "";
+    document.getElementById("m-wa").value = p.kontak || "";
+    document.getElementById("m-alamat").value = p.alamat || "";
+    document.getElementById("m-note").value = p.pesan && p.pesan !== "-" ? p.pesan : "";
+    document.getElementById("mitra-submit-btn").textContent = "Simpan ke Daftar Mitra Resmi";
+    document.getElementById("mitra-cancel-edit").classList.remove("hidden");
+    const banner = document.getElementById("mitra-from-inquiry-banner");
+    const bannerTxt = document.getElementById("mitra-from-inquiry-text");
+    if (banner && bannerTxt) {
+      bannerTxt.textContent = "Memproses pengajuan " + p.ref + " (" + p.nama + "). Lengkapi jadwal potong/kirim & catatan lalu klik Simpan.";
+      banner.classList.remove("hidden");
+    }
+    renderPendingMitraQueue();
+    switchSection("mitra-input");
+    document.getElementById("m-jam").focus();
+  };
+
+  window.renderMitra = function () {
+    renderPendingMitraQueue();
+    const katFilterEl = document.getElementById("filter-mitra-kategori");
+    const katFilter = katFilterEl ? katFilterEl.value : "all";
+    const rows = katFilter === "all"
+      ? state.mitraList
+      : state.mitraList.filter(function (m) { return (m.kategori || "Bandar Daging Pasar Tradisional") === katFilter; });
+
+    document.getElementById("mitra-count-label").textContent = rows.length;
+    document.getElementById("mitra-table-body").innerHTML = rows.length ? rows.map(function (m) {
+      const kat = m.kategori || "Bandar Daging Pasar Tradisional";
+      const katColor = kat.includes("HOREKA")
+        ? "bg-[#8A5A19]/12 text-[#714912]"
+        : kat.includes("Perusahaan")
+          ? "bg-[#1B1714]/10 text-[#1B1714]"
+          : "bg-[#3A4D34]/12 text-[#3A4D34]";
       return (
         '<tr class="hover:bg-[#FAF9F6]">' +
           '<td class="py-3 px-4 font-semibold text-[#1B1714]">' + HTF.escapeHtml(m.nama) + "</td>" +
-          '<td class="py-3 px-4 font-mono-num font-semibold text-[#7F2020]">' + HTF.escapeHtml(m.jam) + "</td>" +
-          '<td class="py-3 px-4 text-[#534A41]">' + HTF.escapeHtml(m.alamat) + "</td>" +
-          '<td class="py-3 px-4 font-mono-num text-[#534A41]">' + HTF.escapeHtml(m.wa || "-") + "</td>" +
+          '<td class="py-3 px-4"><span class="px-2 py-0.5 rounded font-semibold ' + katColor + '">' + HTF.escapeHtml(kat) + "</span></td>" +
+          '<td class="py-3 px-4 font-mono-num font-semibold text-[#7F2020]">' + HTF.escapeHtml(m.jam || "-") + "</td>" +
+          '<td class="py-3 px-4"><p class="text-[#1B1714]">' + HTF.escapeHtml(m.alamat) + '</p><p class="font-mono-num text-[#6C6257]">' + HTF.escapeHtml(m.wa || "-") + "</p></td>" +
+          '<td class="py-3 px-4 text-[#534A41] max-w-xs">' + HTF.escapeHtml(m.note || "-") + "</td>" +
           (perms.canWriteMitra
             ? '<td class="no-print py-3 px-4 text-center whitespace-nowrap">' +
                 '<button type="button" onclick="editMitra(' + m.id + ')" class="px-2 py-1 text-xs font-semibold text-[#1B1714] hover:text-[#7F2020] underline">Edit</button>' +
@@ -878,7 +1168,7 @@
             : "") +
         "</tr>"
       );
-    }).join("");
+    }).join("") : '<tr><td colspan="6" class="py-8 text-center text-[#6C6257]">Belum ada mitra terdaftar untuk kategori ini.</td></tr>';
 
     document.getElementById("mitra-datalist").innerHTML = state.mitraList.map(function (m) {
       return '<option value="' + HTF.escapeHtml(m.nama) + '"></option>';
@@ -889,16 +1179,19 @@
       return '<option value="' + HTF.escapeHtml(m.nama) + '">' + HTF.escapeHtml(m.nama) + "</option>";
     }).join("");
     sel.value = cur || "all";
-  }
+  };
 
   window.handleMitraSubmit = async function (e) {
     e.preventDefault();
     if (!perms.canWriteMitra) return;
     const payload = {
       nama: document.getElementById("m-name").value.trim(),
-      jam: document.getElementById("m-jam").value.trim(),
+      kategori: document.getElementById("m-kategori").value,
+      jam: document.getElementById("m-jam").value.trim() || "-",
       alamat: document.getElementById("m-alamat").value.trim(),
-      wa: document.getElementById("m-wa").value.trim()
+      wa: document.getElementById("m-wa").value.trim(),
+      note: document.getElementById("m-note").value.trim() || "-",
+      fromInquiryId: promotingInquiryId || 0
     };
     try {
       if (editingMitraId) {
@@ -906,7 +1199,10 @@
         HTF.showToast("Mitra diperbarui", payload.nama + " disimpan.");
       } else {
         await HTF.api("/api/mitra", { method: "POST", body: payload });
-        HTF.showToast("Mitra ditambahkan", payload.nama + " tersimpan.");
+        HTF.showToast(
+          promotingInquiryId ? "Calon mitra resmi terdaftar" : "Mitra ditambahkan",
+          payload.nama + " (" + payload.kategori + ") tersimpan di Daftar Mitra."
+        );
       }
       cancelMitraEdit();
       await reloadBootstrap();
@@ -921,11 +1217,16 @@
     const m = state.mitraList.find(function (x) { return x.id === id; });
     if (!m) return;
     editingMitraId = id;
-    document.getElementById("mitra-form-title").textContent = "Edit Mitra Bandar — " + m.nama;
+    promotingInquiryId = null;
+    const banner = document.getElementById("mitra-from-inquiry-banner");
+    if (banner) banner.classList.add("hidden");
+    document.getElementById("mitra-form-title").textContent = "Edit Data Mitra — " + m.nama;
     document.getElementById("m-name").value = m.nama;
-    document.getElementById("m-jam").value = m.jam;
+    document.getElementById("m-kategori").value = m.kategori || "Bandar Daging Pasar Tradisional";
+    document.getElementById("m-jam").value = m.jam === "-" ? "" : (m.jam || "");
     document.getElementById("m-alamat").value = m.alamat;
     document.getElementById("m-wa").value = m.wa || "";
+    document.getElementById("m-note").value = m.note === "-" ? "" : (m.note || "");
     document.getElementById("mitra-submit-btn").textContent = "Perbarui Data Mitra";
     document.getElementById("mitra-cancel-edit").classList.remove("hidden");
     switchSection("mitra-input");
@@ -933,10 +1234,14 @@
 
   window.cancelMitraEdit = function () {
     editingMitraId = null;
+    promotingInquiryId = null;
     document.getElementById("mitra-form").reset();
-    document.getElementById("mitra-form-title").textContent = "Input Mitra Bandar Baru";
+    document.getElementById("mitra-form-title").textContent = "Input Mitra Baru";
     document.getElementById("mitra-submit-btn").textContent = "Simpan Data Mitra";
     document.getElementById("mitra-cancel-edit").classList.add("hidden");
+    const banner = document.getElementById("mitra-from-inquiry-banner");
+    if (banner) banner.classList.add("hidden");
+    renderPendingMitraQueue();
   };
 
   window.deleteMitra = async function (id) {
@@ -1033,7 +1338,11 @@
     if (!perms.canWriteOrders) return;
     try {
       await HTF.api("/api/partnerships/" + id + "/status", { method: "PATCH", body: { status: newStatus } });
-      HTF.showToast("Status kemitraan diubah", "Status: " + newStatus);
+      if (newStatus === "Menjadi Mitra") {
+        HTF.showToast("Masuk antrean Input Mitra", "Calon mitra otomatis muncul di tabel antrean halaman Input Mitra Baru.");
+      } else {
+        HTF.showToast("Status kemitraan diubah", "Status: " + newStatus);
+      }
       await reloadBootstrap();
     } catch (err) { HTF.showToast("Gagal mengubah status", err.message); }
   };
@@ -1049,57 +1358,132 @@
     } catch (err) { HTF.showToast("Gagal menghapus", err.message); }
   };
 
-  function renderOrdersAndPartnerships() {
-    document.getElementById("fresh-orders-list").innerHTML = state.freshOrders.length ? state.freshOrders.map(function (o) {
-      return (
-        '<div class="p-4 flex flex-wrap items-start justify-between gap-3 text-xs hover:bg-[#FAF9F6]">' +
-          '<div class="space-y-1">' +
-            '<div class="flex items-center gap-2 flex-wrap">' +
-              '<span class="px-2 py-0.5 rounded bg-[#ECE6D9] text-[#534A41] font-semibold">' + HTF.escapeHtml(o.source) + "</span>" +
-              '<span class="px-2 py-0.5 rounded bg-[#3A4D34]/12 text-[#3A4D34] font-semibold">' + HTF.escapeHtml(o.ket) + "</span>" +
-              '<span class="text-sm font-bold text-[#1B1714]">' + HTF.escapeHtml(o.nama) + "</span>" +
-            "</div>" +
-            '<p class="text-[#1B1714]">' + HTF.escapeHtml(o.kebutuhan) + "</p>" +
-            '<p class="text-[#6C6257]">' + HTF.escapeHtml(o.alamat) + ' · <span class="font-mono-num">' + HTF.escapeHtml(o.kontak) + "</span></p>" +
-          "</div>" +
-          '<div class="flex items-center gap-2 shrink-0">' +
-            (perms.canWriteOrders
-              ? '<select aria-label="Status ' + HTF.escapeHtml(o.nama) + '" onchange="setOrderStatus(' + o.id + ', this.value)" class="h-8 px-2 rounded-lg border border-[#1B1714]/15 text-xs font-semibold bg-white">' +
-                  orderStatusCycle.map(function (s) { return '<option value="' + s + '" ' + (o.status === s ? "selected" : "") + ">" + s + "</option>"; }).join("") +
-                "</select>" +
-                '<button type="button" onclick="editOrder(' + o.id + ')" class="px-2 py-1 font-semibold text-[#1B1714] hover:text-[#7F2020] underline">Edit</button>' +
-                '<button type="button" onclick="deleteOrder(' + o.id + ')" class="px-2 py-1 font-semibold text-[#7F2020] hover:underline">Hapus</button>'
-              : '<span class="px-2.5 py-1 rounded-md bg-[#ECE6D9] font-semibold">' + HTF.escapeHtml(o.status) + "</span>"
-            ) +
-          "</div>" +
-        "</div>"
-      );
-    }).join("") : '<p class="p-6 text-center text-xs text-[#6C6257]">Belum ada pesanan daging segar.</p>';
+  window.switchOrdersTab = function (tab) {
+    activeOrdersTab = tab === "partners" ? "partners" : "orders";
+    const btnO = document.getElementById("tab-btn-orders");
+    const btnP = document.getElementById("tab-btn-partners");
+    const panelO = document.getElementById("orders-panel-fresh");
+    const panelP = document.getElementById("orders-panel-partners");
+    if (btnO && btnP && panelO && panelP) {
+      const isO = activeOrdersTab === "orders";
+      btnO.className = "px-3.5 py-2 rounded-md text-xs font-semibold transition " + (isO ? "bg-white text-[#1B1714] shadow-xs" : "text-[#534A41] hover:text-[#1B1714]");
+      btnP.className = "px-3.5 py-2 rounded-md text-xs font-semibold transition " + (!isO ? "bg-white text-[#1B1714] shadow-xs" : "text-[#534A41] hover:text-[#1B1714]");
+      panelO.classList.toggle("hidden", !isO);
+      panelP.classList.toggle("hidden", isO);
+    }
+    syncOrdersStatusFilterOptions();
+    renderOrdersAndPartnerships();
+  };
 
-    document.getElementById("partnerships-list").innerHTML = state.partnerships.length ? state.partnerships.map(function (p) {
-      return (
-        '<div class="p-4 flex flex-wrap items-start justify-between gap-3 text-xs hover:bg-[#FAF9F6]">' +
-          '<div class="space-y-1">' +
-            '<div class="flex items-center gap-2 flex-wrap">' +
-              '<span class="px-2 py-0.5 rounded bg-[#3A4D34]/12 text-[#3A4D34] font-semibold">' + HTF.escapeHtml(p.jenis) + "</span>" +
-              '<span class="text-sm font-bold text-[#1B1714]">' + HTF.escapeHtml(p.nama) + "</span>" +
-            "</div>" +
-            '<p class="text-[#1B1714]">' + HTF.escapeHtml(p.pesan) + "</p>" +
-            '<p class="text-[#6C6257]">' + HTF.escapeHtml(p.alamat) + ' · <span class="font-mono-num">' + HTF.escapeHtml(p.kontak) + "</span></p>" +
-          "</div>" +
-          '<div class="flex items-center gap-2 shrink-0">' +
-            (perms.canWriteOrders
-              ? '<select aria-label="Status ' + HTF.escapeHtml(p.nama) + '" onchange="setPartnerStatus(' + p.id + ', this.value)" class="h-8 px-2 rounded-lg border border-[#1B1714]/15 text-xs font-semibold bg-white">' +
-                  partnerStatusCycle.map(function (s) { return '<option value="' + s + '" ' + (p.status === s ? "selected" : "") + ">" + s + "</option>"; }).join("") +
-                "</select>" +
-                '<button type="button" onclick="deletePartnership(' + p.id + ')" class="px-2 py-1 font-semibold text-[#7F2020] hover:underline">Hapus</button>'
-              : '<span class="px-2.5 py-1 rounded-md bg-[#ECE6D9] font-semibold">' + HTF.escapeHtml(p.status) + "</span>"
-            ) +
-          "</div>" +
-        "</div>"
-      );
-    }).join("") : '<p class="p-6 text-center text-xs text-[#6C6257]">Belum ada pengajuan kemitraan.</p>';
+  function syncOrdersStatusFilterOptions() {
+    const sel = document.getElementById("filter-orders-status");
+    if (!sel) return;
+    const opts = activeOrdersTab === "orders" ? orderStatusCycle : partnerStatusCycle;
+    sel.innerHTML = '<option value="all">Semua status</option>' + opts.map(function (s) {
+      return '<option value="' + s + '">' + s + "</option>";
+    }).join("");
   }
+
+  window.renderOrdersAndPartnerships = function () {
+    const activeOrdersCount = state.freshOrders.filter(function (o) { return o.status !== "Selesai"; }).length;
+    const doneOrdersCount = state.freshOrders.length - activeOrdersCount;
+    const newPartnersCount = state.partnerships.filter(function (p) { return p.status === "Baru"; }).length;
+    const waitingMitraCount = state.partnerships.filter(function (p) { return p.status === "Menjadi Mitra" && !p.convertedPartnerId; }).length;
+
+    const kpiStrip = document.getElementById("orders-kpi-strip");
+    if (kpiStrip) {
+      kpiStrip.innerHTML = [
+        { l: "Pesanan Aktif", v: activeOrdersCount + " pesanan", sub: "Status Baru / Diproses", c: "text-[#7F2020]", click: "switchOrdersTab('orders')" },
+        { l: "Pesanan Selesai", v: doneOrdersCount + " pesanan", sub: "Sudah terkirim / diambil", c: "text-[#3A4D34]", click: "switchOrdersTab('orders')" },
+        { l: "Pengajuan Kemitraan Baru", v: newPartnersCount + " pengajuan", sub: "Perlu dihubungi tim", c: "text-[#1B1714]", click: "switchOrdersTab('partners')" },
+        { l: "Menunggu Masuk Daftar Mitra", v: waitingMitraCount + " calon", sub: waitingMitraCount > 0 ? "Klik untuk buka Input Mitra →" : "Semua sudah terdaftar", c: waitingMitraCount > 0 ? "text-[#7F2020]" : "text-[#3A4D34]", click: "switchSection('mitra-input')" }
+      ].map(function (k) {
+        return (
+          '<button type="button" onclick="' + k.click + '" class="surface-admin rounded-xl p-4 text-left hover:border-[#7F2020]/35 transition">' +
+            '<p class="text-xs font-medium text-[#6C6257]">' + k.l + "</p>" +
+            '<p class="font-mono-num text-lg sm:text-xl font-bold mt-1 ' + k.c + '">' + k.v + "</p>" +
+            '<p class="text-[11px] text-[#6C6257] mt-0.5">' + k.sub + "</p>" +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    const cntO = document.getElementById("tab-count-orders");
+    const cntP = document.getElementById("tab-count-partners");
+    if (cntO) cntO.textContent = state.freshOrders.length;
+    if (cntP) cntP.textContent = state.partnerships.length;
+
+    const filterSel = document.getElementById("filter-orders-status");
+    const statusFilter = filterSel ? filterSel.value : "all";
+
+    const filteredOrders = statusFilter === "all" || activeOrdersTab !== "orders"
+      ? state.freshOrders
+      : state.freshOrders.filter(function (o) { return o.status === statusFilter; });
+
+    document.getElementById("fresh-orders-list").innerHTML = filteredOrders.length ? filteredOrders.map(function (o) {
+      const stClass = o.status === "Selesai" ? "bg-[#3A4D34]/12 text-[#3A4D34]" : o.status === "Diproses" ? "bg-[#8A5A19]/15 text-[#714912]" : "bg-[#7F2020]/10 text-[#7F2020]";
+      return (
+        '<tr class="hover:bg-[#FAF9F6]">' +
+          '<td class="py-3 px-4"><p class="font-mono-num font-semibold text-[#7F2020]">' + HTF.escapeHtml(o.ref) + '</p><p class="text-[#6C6257] mt-0.5">' + HTF.escapeHtml(o.source) + ' · <span class="font-mono-num">' + HTF.escapeHtml(o.date) + "</span></p></td>" +
+          '<td class="py-3 px-4 font-semibold text-[#1B1714]">' + HTF.escapeHtml(o.nama) + "</td>" +
+          '<td class="py-3 px-4"><p class="text-[#1B1714]">' + HTF.escapeHtml(o.kebutuhan) + '</p><span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#ECE6D9] text-[#534A41] font-semibold">' + HTF.escapeHtml(o.ket) + "</span></td>" +
+          '<td class="py-3 px-4"><p class="font-mono-num text-[#1B1714]">' + HTF.escapeHtml(o.kontak) + '</p><p class="text-[#6C6257]">' + HTF.escapeHtml(o.alamat) + "</p></td>" +
+          '<td class="py-3 px-4 text-center">' +
+            (perms.canWriteOrders
+              ? '<select aria-label="Status ' + HTF.escapeHtml(o.nama) + '" onchange="setOrderStatus(' + o.id + ', this.value)" class="h-8 px-2 rounded-md border border-[#1B1714]/15 text-xs font-semibold ' + stClass + '">' +
+                  orderStatusCycle.map(function (s) { return '<option value="' + s + '" ' + (o.status === s ? "selected" : "") + ">" + s + "</option>"; }).join("") +
+                "</select>"
+              : '<span class="px-2.5 py-1 rounded-md font-semibold ' + stClass + '">' + HTF.escapeHtml(o.status) + "</span>"
+            ) +
+          "</td>" +
+          (perms.canWriteOrders
+            ? '<td class="no-print py-3 px-4 text-center whitespace-nowrap">' +
+                '<button type="button" onclick="editOrder(' + o.id + ')" class="px-2 py-1 font-semibold text-[#1B1714] hover:text-[#7F2020] underline">Edit</button>' +
+                '<button type="button" onclick="deleteOrder(' + o.id + ')" class="px-2 py-1 font-semibold text-[#7F2020] hover:underline">Hapus</button>' +
+              "</td>"
+            : "") +
+        "</tr>"
+      );
+    }).join("") : '<tr><td colspan="6" class="py-8 text-center text-[#6C6257]">Belum ada pesanan daging segar untuk filter ini.</td></tr>';
+
+    const filteredPartners = statusFilter === "all" || activeOrdersTab !== "partners"
+      ? state.partnerships
+      : state.partnerships.filter(function (p) { return p.status === statusFilter; });
+
+    document.getElementById("partnerships-list").innerHTML = filteredPartners.length ? filteredPartners.map(function (p) {
+      const isApproved = p.status === "Menjadi Mitra";
+      const isConverted = Boolean(p.convertedPartnerId);
+      const stClass = isApproved ? "bg-[#3A4D34]/12 text-[#3A4D34]" : p.status === "Dihubungi" ? "bg-[#8A5A19]/15 text-[#714912]" : "bg-[#7F2020]/10 text-[#7F2020]";
+      let actionHtml = "";
+      if (isConverted) {
+        actionHtml = '<span class="inline-block px-2 py-1 rounded bg-[#3A4D34]/12 text-[#3A4D34] font-semibold">Sudah di Daftar Mitra</span>';
+      } else if (isApproved && perms.canWriteMitra) {
+        actionHtml = '<button type="button" onclick="promoteInquiryToMitra(' + p.id + ')" class="btn-sage h-7 px-2.5 text-[11px]">Masukkan ke Mitra →</button>';
+      }
+      return (
+        '<tr class="hover:bg-[#FAF9F6]">' +
+          '<td class="py-3 px-4"><p class="font-mono-num font-semibold text-[#7F2020]">' + HTF.escapeHtml(p.ref) + '</p><p class="font-mono-num text-[#6C6257] mt-0.5">' + HTF.escapeHtml(p.date) + "</p></td>" +
+          '<td class="py-3 px-4"><p class="font-semibold text-[#1B1714]">' + HTF.escapeHtml(p.nama) + '</p><span class="inline-block mt-1 px-2 py-0.5 rounded bg-[#ECE6D9] text-[#534A41] font-semibold">' + HTF.escapeHtml(p.jenis) + "</span></td>" +
+          '<td class="py-3 px-4 text-[#1B1714] max-w-xs">' + HTF.escapeHtml(p.pesan) + "</td>" +
+          '<td class="py-3 px-4"><p class="font-mono-num text-[#1B1714]">' + HTF.escapeHtml(p.kontak) + '</p><p class="text-[#6C6257]">' + HTF.escapeHtml(p.alamat) + "</p></td>" +
+          '<td class="py-3 px-4 text-center">' +
+            (perms.canWriteOrders
+              ? '<select aria-label="Status ' + HTF.escapeHtml(p.nama) + '" onchange="setPartnerStatus(' + p.id + ', this.value)" class="h-8 px-2 rounded-md border border-[#1B1714]/15 text-xs font-semibold ' + stClass + '">' +
+                  partnerStatusCycle.map(function (s) { return '<option value="' + s + '" ' + (p.status === s ? "selected" : "") + ">" + s + "</option>"; }).join("") +
+                "</select>"
+              : '<span class="px-2.5 py-1 rounded-md font-semibold ' + stClass + '">' + HTF.escapeHtml(p.status) + "</span>"
+            ) +
+          "</td>" +
+          (perms.canWriteOrders
+            ? '<td class="no-print py-3 px-4 text-center whitespace-nowrap space-x-1.5">' +
+                actionHtml +
+                '<button type="button" onclick="deletePartnership(' + p.id + ')" class="px-2 py-1 font-semibold text-[#7F2020] hover:underline">Hapus</button>' +
+              "</td>"
+            : "") +
+        "</tr>"
+      );
+    }).join("") : '<tr><td colspan="6" class="py-8 text-center text-[#6C6257]">Belum ada pengajuan kemitraan untuk filter ini.</td></tr>';
+  };
 
   // =========================================================================
   // 7. ARTIKEL & BERITA (FULL CRUD)
@@ -1395,7 +1779,7 @@
       applyRolePermissionsUI();
       document.getElementById("st-date").value = HTF.todayISO();
       document.getElementById("et-date").value = lastBatchDate;
-      document.getElementById("et-code").addEventListener("input", updateLiveCalc);
+      syncOrdersStatusFilterOptions();
       refreshAllViews("2026-12");
       switchSection(perms.defaultSection);
     } catch (renderErr) {

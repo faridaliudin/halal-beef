@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/theme.css?v=3" />
+  <link rel="stylesheet" href="assets/css/theme.css?v=7" />
 </head>
 <body class="bg-[#F3F2EE] text-[#1B1714] min-h-screen font-ui">
 
@@ -222,10 +222,10 @@
 
         <!-- Infografis Row -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Donut Chart Card -->
+          <!-- Donut Chart Card: Jenis Sapi Dipotong -->
           <div class="lg:col-span-5 surface-admin rounded-xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <h2 id="donut-chart-title" class="text-sm font-bold text-[#1B1714]">Infografis Status</h2>
+              <h2 id="donut-chart-title" class="text-sm font-bold text-[#1B1714]">Komposisi Jenis Sapi Dipotong</h2>
               <span class="font-mono-num text-[11px] text-[#6C6257]" id="overview-date-label"></span>
             </div>
             <div id="overview-donut-wrap" class="flex flex-col sm:flex-row items-center gap-6 py-2"></div>
@@ -233,8 +233,42 @@
 
           <!-- Horizontal Bar Infographic Card -->
           <div class="lg:col-span-7 surface-admin rounded-xl p-5 sm:p-6 space-y-4">
-            <h2 id="bar-chart-title" class="text-sm font-bold text-[#1B1714]">Distribusi Operasional &amp; Mitra</h2>
+            <h2 id="bar-chart-title" class="text-sm font-bold text-[#1B1714]">Volume Karkas Belah 4 per Mitra (kg)</h2>
             <div id="overview-bar-wrap" class="space-y-3.5"></div>
+          </div>
+        </div>
+
+        <!-- Kalender Rekap Pemotongan Harian (Interaktif) -->
+        <div id="overview-calendar-card" class="surface-admin rounded-xl overflow-hidden">
+          <div class="px-5 sm:px-6 py-4 border-b border-[#1B1714]/10 flex flex-wrap items-center justify-between gap-3 bg-[#FAF9F6]">
+            <div>
+              <h2 class="text-sm font-bold text-[#1B1714]">Kalender Rekap Pemotongan Harian</h2>
+              <p class="text-xs text-[#6C6257] mt-0.5">Klik tanggal pada kalender untuk melihat jumlah pemotongan, jenis sapi, dan daftar mitra di hari tersebut.</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeCalendarMonth(-1)" aria-label="Bulan sebelumnya" class="h-8 w-8 rounded-lg border border-[#1B1714]/15 bg-white hover:bg-[#F3F2EE] flex items-center justify-center text-[#1B1714] transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <span id="cal-month-label" class="min-w-[132px] text-center text-xs font-bold text-[#1B1714]">-</span>
+              <button type="button" onclick="changeCalendarMonth(1)" aria-label="Bulan berikutnya" class="h-8 w-8 rounded-lg border border-[#1B1714]/15 bg-white hover:bg-[#F3F2EE] flex items-center justify-center text-[#1B1714] transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#1B1714]/10">
+            <!-- Grid Kalender -->
+            <div class="lg:col-span-7 p-4 sm:p-5 space-y-2">
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-[#6C6257] pb-1">
+                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+              </div>
+              <div id="cal-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+            </div>
+
+            <!-- Detail Tanggal Terpilih -->
+            <div class="lg:col-span-5 p-4 sm:p-5 bg-[#FAF9F6]/60 flex flex-col justify-between space-y-4">
+              <div id="cal-day-detail" class="space-y-4"></div>
+            </div>
           </div>
         </div>
 
@@ -284,7 +318,7 @@
               </div>
               <div>
                 <label for="st-weight" class="block text-xs font-semibold text-[#1B1714] mb-1">Berat Hidup Faktur Jalan (kg) *</label>
-                <input id="st-weight" type="number" step="0.5" min="0" required placeholder="490" class="ui-input font-mono-num" />
+                <input id="st-weight" type="number" inputmode="decimal" step="0.5" min="0" required placeholder="490" class="ui-input font-mono-num" />
               </div>
               <div>
                 <label for="st-status" class="block text-xs font-semibold text-[#1B1714] mb-1">Status Ketersediaan</label>
@@ -367,9 +401,9 @@
 
           <form id="eartag-form" onsubmit="handleEartagSubmit(event)" class="space-y-6">
             <!-- Step 1: Identitas Sapi & Mitra -->
-            <div class="space-y-3">
+            <div class="space-y-4">
               <p class="text-xs font-bold text-[#7F2020] tracking-wide">1. Identitas Sapi &amp; Mitra Bandar</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label for="et-date" class="block text-xs font-semibold text-[#1B1714] mb-1">Tanggal Potong *</label>
                   <input id="et-date" type="date" required class="ui-input font-mono-num" />
@@ -379,12 +413,6 @@
                   <select id="et-service" onchange="onServiceChange()" class="ui-input">
                     <option value="Sapi BX">Sapi BX (Stok RPH)</option>
                     <option value="Jasa Potong Saja">Jasa Potong Sapi Bawaan</option>
-                  </select>
-                </div>
-                <div id="stock-picker-wrap">
-                  <label for="et-stock-picker" class="block text-xs font-semibold text-[#3A4D34] mb-1">Ambil dari Stok Sapi BX Tersedia</label>
-                  <select id="et-stock-picker" onchange="applySelectedStock()" class="ui-input border-[#3A4D34]/40 bg-[#3A4D34]/5">
-                    <option value="">-- Pilih stok BX atau ketik manual --</option>
                   </select>
                 </div>
                 <div>
@@ -397,7 +425,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label for="et-code" class="block text-xs font-semibold text-[#1B1714] mb-1">Nomor Eartag / Penanda *</label>
-                  <input id="et-code" type="text" required placeholder="BX-88501" class="ui-input font-mono-num" />
+                  <input id="et-code" type="text" required autocomplete="off" oninput="lookupStockByEartag()" placeholder="Ketik kode eartag (mis. BX-88501)" class="ui-input font-mono-num" />
                 </div>
                 <div>
                   <label for="et-jenis-bx" class="block text-xs font-semibold text-[#1B1714] mb-1">Jenis Sapi *</label>
@@ -411,8 +439,13 @@
                 </div>
                 <div>
                   <label for="et-live" class="block text-xs font-semibold text-[#1B1714] mb-1">Berat Hidup Faktur Jalan (kg)</label>
-                  <input id="et-live" type="number" step="0.5" min="0" oninput="updateLiveCalc()" placeholder="490" class="ui-input font-mono-num" />
+                  <input id="et-live" type="number" inputmode="decimal" step="0.5" min="0" oninput="updateLiveCalc()" placeholder="Otomatis dari stok BX" class="ui-input font-mono-num" />
                 </div>
+              </div>
+
+              <!-- Live Stock BX Lookup Feedback (muncul otomatis saat mengetik kode eartag BX) -->
+              <div id="et-stock-match-status" class="rounded-lg bg-[#F3F2EE] border border-[#1B1714]/10 px-3.5 py-2.5 text-xs text-[#534A41]">
+                Ketik kode eartag sapi BX yang tersedia di kandang — jenis sapi dan berat hidup akan terisi otomatis jika kode cocok.
               </div>
             </div>
 
@@ -422,19 +455,19 @@
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                   <label for="et-dk" class="block text-xs font-semibold text-[#1B1714] mb-1">Paha Depan Kanan *</label>
-                  <input id="et-dk" type="number" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="65.0" class="ui-input font-mono-num" />
+                  <input id="et-dk" type="number" inputmode="decimal" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="65.0" class="ui-input font-mono-num" />
                 </div>
                 <div>
                   <label for="et-dkiri" class="block text-xs font-semibold text-[#1B1714] mb-1">Paha Depan Kiri *</label>
-                  <input id="et-dkiri" type="number" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="64.5" class="ui-input font-mono-num" />
+                  <input id="et-dkiri" type="number" inputmode="decimal" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="64.5" class="ui-input font-mono-num" />
                 </div>
                 <div>
                   <label for="et-bk" class="block text-xs font-semibold text-[#1B1714] mb-1">Paha Belakang Kanan *</label>
-                  <input id="et-bk" type="number" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="60.0" class="ui-input font-mono-num" />
+                  <input id="et-bk" type="number" inputmode="decimal" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="60.0" class="ui-input font-mono-num" />
                 </div>
                 <div>
                   <label for="et-bkiri" class="block text-xs font-semibold text-[#1B1714] mb-1">Paha Belakang Kiri *</label>
-                  <input id="et-bkiri" type="number" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="59.5" class="ui-input font-mono-num" />
+                  <input id="et-bkiri" type="number" inputmode="decimal" step="0.1" min="0" required oninput="updateLiveCalc()" placeholder="59.5" class="ui-input font-mono-num" />
                 </div>
               </div>
 
@@ -553,11 +586,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="bill-harga" class="block text-xs font-semibold text-[#1B1714] mb-1">Harga Jual Sapi (Rp) *</label>
-                <input id="bill-harga" type="number" min="0" step="50000" required oninput="updateBillingPreview()" class="ui-input font-mono-num" />
+                <input id="bill-harga" type="number" inputmode="numeric" min="0" step="50000" required oninput="updateBillingPreview()" class="ui-input font-mono-num" />
               </div>
               <div>
                 <label for="bill-potong" class="block text-xs font-semibold text-[#1B1714] mb-1">Biaya Jasa Potong (Rp) *</label>
-                <input id="bill-potong" type="number" min="0" step="25000" required oninput="updateBillingPreview()" class="ui-input font-mono-num" />
+                <input id="bill-potong" type="number" inputmode="numeric" min="0" step="25000" required oninput="updateBillingPreview()" class="ui-input font-mono-num" />
               </div>
             </div>
 
@@ -572,7 +605,7 @@
               </div>
               <div>
                 <label for="bill-paid" class="block text-xs font-semibold text-[#1B1714] mb-1">Nominal Sudah Dibayar / DP (Rp)</label>
-                <input id="bill-paid" type="number" min="0" step="50000" oninput="updateBillingPreview()" class="ui-input font-mono-num" />
+                <input id="bill-paid" type="number" inputmode="numeric" min="0" step="50000" oninput="updateBillingPreview()" class="ui-input font-mono-num" />
               </div>
             </div>
 
@@ -657,67 +690,123 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 5A: MITRA BANDAR — INPUT / EDIT                              -->
+      <!-- VIEW 5A: MITRA — WORKSPACE 2 KOLOM (FORM KIRI + ANTREAN KANAN)    -->
       <!-- ================================================================= -->
-      <section id="section-mitra-input" class="dash-section space-y-6">
-        <div class="surface-admin rounded-xl p-5 sm:p-7 space-y-5 max-w-2xl">
-          <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#1B1714]/10">
-            <h2 id="mitra-form-title" class="text-base font-bold text-[#1B1714]">Input Mitra Bandar Baru</h2>
-            <div class="flex items-center gap-2">
-              <button type="button" id="mitra-cancel-edit" onclick="cancelMitraEdit()" class="hidden text-xs font-semibold text-[#7F2020] hover:underline">Batal edit</button>
-              <button type="button" onclick="switchSection('mitra-list')" class="btn-secondary h-8 px-3 text-xs">Lihat Daftar Mitra</button>
+      <section id="section-mitra-input" class="dash-section">
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- KOLOM KIRI (7/12): FORM INPUT / EDIT MITRA -->
+          <div class="xl:col-span-7 surface-admin rounded-xl overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-[#1B1714]/10 flex flex-wrap items-center justify-between gap-3 bg-[#FAF9F6]">
+              <div>
+                <h2 id="mitra-form-title" class="text-base font-bold text-[#1B1714]">Input Mitra Baru</h2>
+                <p class="text-xs text-[#6C6257] mt-0.5">Isi langsung atau pilih calon mitra dari panel antrean di sebelah kanan.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="mitra-cancel-edit" onclick="cancelMitraEdit()" class="hidden h-8 px-3 rounded-md text-xs font-semibold text-[#7F2020] hover:bg-[#7F2020]/10">Batal</button>
+                <button type="button" onclick="switchSection('mitra-list')" class="btn-secondary h-8 px-3 text-xs">Lihat Daftar Mitra</button>
+              </div>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+              <div id="mitra-from-inquiry-banner" class="hidden rounded-lg bg-[#3A4D34]/10 border border-[#3A4D34]/25 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs text-[#2B3A27]">
+                <span id="mitra-from-inquiry-text" class="font-medium"></span>
+                <button type="button" onclick="cancelMitraEdit()" class="font-semibold underline shrink-0">Lepas</button>
+              </div>
+
+              <form id="mitra-form" onsubmit="handleMitraSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="m-name" class="block text-xs font-semibold text-[#1B1714] mb-1">Nama Mitra / Perusahaan *</label>
+                    <input id="m-name" type="text" required placeholder="Contoh: H. Ridwan / PT Boga Nusantara" class="ui-input" />
+                  </div>
+                  <div>
+                    <label for="m-kategori" class="block text-xs font-semibold text-[#1B1714] mb-1">Kategori Mitra *</label>
+                    <select id="m-kategori" required class="ui-input">
+                      <option value="Bandar Daging Pasar Tradisional">Bandar Daging Pasar Tradisional</option>
+                      <option value="HOREKA (Hotel, Restoran, Kafe)">HOREKA (Hotel, Restoran, Kafe)</option>
+                      <option value="Perusahaan / Suplai Supermarket">Perusahaan / Suplai Supermarket</option>
+                      <option value="Kemitraan Lainnya">Kemitraan Lainnya</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="m-jam" class="block text-xs font-semibold text-[#1B1714] mb-1">Jadwal Jam Potong / Pengiriman</label>
+                    <input id="m-jam" type="text" placeholder="Contoh: 01.00 WIB atau Kirim Pagi 06.00" class="ui-input font-mono-num" />
+                  </div>
+                  <div>
+                    <label for="m-wa" class="block text-xs font-semibold text-[#1B1714] mb-1">Kontak / No. WhatsApp</label>
+                    <input id="m-wa" type="tel" placeholder="0812-xxxx-xxxx" class="ui-input font-mono-num" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="m-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1">Alamat / Lokasi Pasar / Usaha *</label>
+                  <input id="m-alamat" type="text" required placeholder="Los Daging Blok B / Alamat Gudang Perusahaan" class="ui-input" />
+                </div>
+
+                <div>
+                  <label for="m-note" class="block text-xs font-semibold text-[#1B1714] mb-1">Catatan Mitra (Kebutuhan Rutin / Keterangan)</label>
+                  <textarea id="m-note" rows="3" placeholder="Contoh: Ambil rutin 3 ekor sapi BX per minggu, tempo pembayaran H+3" class="ui-textarea"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-[#1B1714]/10">
+                  <button type="button" onclick="cancelMitraEdit()" class="btn-secondary h-10 px-4 text-xs">Reset Form</button>
+                  <button type="submit" id="mitra-submit-btn" class="btn-primary h-10 px-6 text-xs sm:text-sm">Simpan Data Mitra</button>
+                </div>
+              </form>
             </div>
           </div>
-          <form id="mitra-form" onsubmit="handleMitraSubmit(event)" class="space-y-4">
-            <div>
-              <label for="m-name" class="block text-xs font-semibold text-[#1B1714] mb-1">Nama Mitra / Bandar *</label>
-              <input id="m-name" type="text" required placeholder="Contoh: H. Ridwan (Pasar Induk)" class="ui-input" />
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="m-jam" class="block text-xs font-semibold text-[#1B1714] mb-1">Jadwal Jam Pemotongan *</label>
-                <input id="m-jam" type="text" required placeholder="Contoh: 01.00 WIB" class="ui-input font-mono-num" />
+
+          <!-- KOLOM KANAN (5/12): ANTREAN CALON MITRA DISETUJUI -->
+          <div id="pending-mitra-queue-card" class="xl:col-span-5 surface-admin rounded-xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#1B1714]/10 flex items-center justify-between gap-3 bg-[#FAF9F6]">
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-[#1B1714]">Antrean Calon Mitra Disetujui</h2>
+                <p class="text-xs text-[#6C6257] mt-0.5">Klik <strong>Isi ke Form</strong> untuk mendaftarkan ke Daftar Mitra.</p>
               </div>
-              <div>
-                <label for="m-wa" class="block text-xs font-semibold text-[#1B1714] mb-1">Kontak / No. WhatsApp</label>
-                <input id="m-wa" type="tel" placeholder="0812-xxxx-xxxx" class="ui-input font-mono-num" />
-              </div>
+              <span id="pending-mitra-count" class="font-mono-num text-xs font-semibold px-2.5 py-1 rounded-md bg-[#7F2020]/10 text-[#7F2020] shrink-0">0 menunggu</span>
             </div>
-            <div>
-              <label for="m-alamat" class="block text-xs font-semibold text-[#1B1714] mb-1">Alamat / Lokasi Pasar *</label>
-              <input id="m-alamat" type="text" required placeholder="Los Daging Blok B" class="ui-input" />
-            </div>
-            <div class="flex justify-end pt-2">
-              <button type="submit" id="mitra-submit-btn" class="btn-primary h-10 px-6 text-xs sm:text-sm">Simpan Data Mitra</button>
-            </div>
-          </form>
+            <div id="pending-mitra-queue-body" class="divide-y divide-[#1B1714]/8 max-h-[540px] overflow-y-auto"></div>
+          </div>
         </div>
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 5B: MITRA BANDAR — DAFTAR (FULL CRUD)                        -->
+      <!-- VIEW 5B: MITRA — DAFTAR MITRA TERDAFTAR (FULL CRUD)               -->
       <!-- ================================================================= -->
       <section id="section-mitra-list" class="dash-section space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onclick="cancelMitraEdit(); switchSection('mitra-input')" class="mitra-write-only btn-primary h-10 px-4 text-xs sm:text-sm">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            <span>Tambah Mitra Baru</span>
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="cancelMitraEdit(); switchSection('mitra-input')" class="mitra-write-only btn-primary h-10 px-4 text-xs sm:text-sm">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span>Tambah Mitra Baru</span>
+            </button>
+            <select id="filter-mitra-kategori" onchange="renderMitra()" class="ui-input w-auto text-xs h-10">
+              <option value="all">Semua kategori mitra</option>
+              <option value="Bandar Daging Pasar Tradisional">Bandar Daging Pasar Tradisional</option>
+              <option value="HOREKA (Hotel, Restoran, Kafe)">HOREKA (Hotel, Restoran, Kafe)</option>
+              <option value="Perusahaan / Suplai Supermarket">Perusahaan / Suplai Supermarket</option>
+              <option value="Kemitraan Lainnya">Kemitraan Lainnya</option>
+            </select>
+          </div>
           <span class="font-mono-num text-xs text-[#6C6257]"><span id="mitra-count-label">0</span> mitra terdaftar</span>
         </div>
 
         <div class="surface-admin rounded-xl overflow-hidden">
           <div class="px-5 py-4 border-b border-[#1B1714]/10">
-            <h2 class="text-sm font-bold text-[#1B1714]">Daftar Mitra Bandar Terdaftar</h2>
+            <h2 class="text-sm font-bold text-[#1B1714]">Daftar Mitra Terdaftar</h2>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-[#F3F2EE] border-b border-[#1B1714]/10 text-[#534A41] font-semibold">
                   <th class="py-3 px-4">Nama Mitra</th>
-                  <th class="py-3 px-4">Jam Potong</th>
-                  <th class="py-3 px-4">Alamat / Pasar</th>
-                  <th class="py-3 px-4">Kontak WA</th>
+                  <th class="py-3 px-4">Kategori</th>
+                  <th class="py-3 px-4">Jadwal</th>
+                  <th class="py-3 px-4">Alamat &amp; Kontak WA</th>
+                  <th class="py-3 px-4">Catatan</th>
                   <th class="mitra-write-only no-print py-3 px-4 text-center">Aksi</th>
                 </tr>
               </thead>
@@ -783,28 +872,81 @@
       </section>
 
       <!-- ================================================================= -->
-      <!-- VIEW 6B: PESANAN & KEMITRAAN — DAFTAR (FULL CRUD)                 -->
+      <!-- VIEW 6B: PESANAN & KEMITRAAN — DAFTAR (OPERATE MODE TABBED TABLE) -->
       <!-- ================================================================= -->
-      <section id="section-orders-list" class="dash-section space-y-6">
+      <section id="section-orders-list" class="dash-section space-y-5">
+        <!-- Ringkasan Cepat 4 Metrik -->
+        <div id="orders-kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Bar Tab & Aksi -->
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onclick="cancelOrderEdit(); switchSection('orders-input')" class="orders-write-only btn-primary h-10 px-4 text-xs sm:text-sm">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            <span>Input Pesanan Manual</span>
-          </button>
+          <div class="flex flex-wrap sm:inline-flex w-full sm:w-auto rounded-lg bg-[#EAE6DC] p-1 border border-[#1B1714]/10 gap-1" role="tablist">
+            <button type="button" id="tab-btn-orders" onclick="switchOrdersTab('orders')" role="tab" class="flex-1 sm:flex-initial px-3 py-2 rounded-md text-xs font-semibold transition bg-white text-[#1B1714] shadow-xs">
+              Pesanan Daging &amp; HOREKA <span id="tab-count-orders" class="font-mono-num ml-1 px-1.5 py-0.5 rounded bg-[#F3F2EE] text-[#534A41]">0</span>
+            </button>
+            <button type="button" id="tab-btn-partners" onclick="switchOrdersTab('partners')" role="tab" class="flex-1 sm:flex-initial px-3 py-2 rounded-md text-xs font-semibold transition text-[#534A41] hover:text-[#1B1714]">
+              Pengajuan Kemitraan <span id="tab-count-partners" class="font-mono-num ml-1 px-1.5 py-0.5 rounded bg-[#F3F2EE] text-[#534A41]">0</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="filter-orders-status" onchange="renderOrdersAndPartnerships()" class="ui-input w-auto h-9 text-xs">
+              <option value="all">Semua status</option>
+            </select>
+            <button type="button" onclick="cancelOrderEdit(); switchSection('orders-input')" class="orders-write-only btn-primary h-9 px-3.5 text-xs">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              <span>Input Pesanan Manual</span>
+            </button>
+          </div>
         </div>
 
-        <div class="surface-admin rounded-xl overflow-hidden">
-          <div class="px-5 py-4 border-b border-[#1B1714]/10">
-            <h2 class="text-sm font-bold text-[#1B1714]">Pesanan Daging Segar &amp; HOREKA Masuk</h2>
+        <!-- TAB 1: TABEL PESANAN DAGING SEGAR & HOREKA -->
+        <div id="orders-panel-fresh" class="surface-admin rounded-xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#1B1714]/10 flex items-center justify-between gap-2 bg-[#FAF9F6]">
+            <div>
+              <h2 class="text-sm font-bold text-[#1B1714]">Pesanan Daging Segar &amp; HOREKA</h2>
+              <p class="text-xs text-[#6C6257]">Pesanan satuan maupun rutin dari form website publik dan input manual WhatsApp.</p>
+            </div>
           </div>
-          <div id="fresh-orders-list" class="divide-y divide-[#1B1714]/8"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#F3F2EE] border-b border-[#1B1714]/10 text-[#534A41] font-semibold">
+                  <th class="py-3 px-4">Ref &amp; Sumber</th>
+                  <th class="py-3 px-4">Pemesan</th>
+                  <th class="py-3 px-4">Kebutuhan &amp; Pengambilan</th>
+                  <th class="py-3 px-4">Kontak &amp; Alamat</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                  <th class="orders-write-only no-print py-3 px-4 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="fresh-orders-list" class="divide-y divide-[#1B1714]/8"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="surface-admin rounded-xl overflow-hidden">
-          <div class="px-5 py-4 border-b border-[#1B1714]/10">
-            <h2 class="text-sm font-bold text-[#1B1714]">Pengajuan Kemitraan Bandar &amp; Perusahaan (B2B)</h2>
+        <!-- TAB 2: TABEL PENGAJUAN KEMITRAAN BANDAR & PERUSAHAAN (B2B) -->
+        <div id="orders-panel-partners" class="hidden surface-admin rounded-xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#1B1714]/10 flex flex-wrap items-center justify-between gap-2 bg-[#FAF9F6]">
+            <div>
+              <h2 class="text-sm font-bold text-[#1B1714]">Pengajuan Kemitraan Bandar &amp; Perusahaan (B2B)</h2>
+              <p class="text-xs text-[#6C6257]">Ubah status menjadi <strong>Menjadi Mitra</strong> untuk memasukkannya ke antrean pendaftaran di menu <em>Input Mitra Baru</em>.</p>
+            </div>
           </div>
-          <div id="partnerships-list" class="divide-y divide-[#1B1714]/8"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-[#F3F2EE] border-b border-[#1B1714]/10 text-[#534A41] font-semibold">
+                  <th class="py-3 px-4">Ref &amp; Tanggal</th>
+                  <th class="py-3 px-4">Calon Mitra &amp; Jenis</th>
+                  <th class="py-3 px-4">Kebutuhan / Pesan</th>
+                  <th class="py-3 px-4">Kontak &amp; Alamat</th>
+                  <th class="py-3 px-4 text-center">Status Proses</th>
+                  <th class="orders-write-only no-print py-3 px-4 text-center">Tindak Lanjut</th>
+                </tr>
+              </thead>
+              <tbody id="partnerships-list" class="divide-y divide-[#1B1714]/8"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -967,7 +1109,7 @@
     </main>
   </div>
 
-  <script src="assets/js/store.js?v=3"></script>
-  <script src="assets/js/dashboard.js?v=3"></script>
+  <script src="assets/js/store.js?v=7"></script>
+  <script src="assets/js/dashboard.js?v=7"></script>
 </body>
 </html>

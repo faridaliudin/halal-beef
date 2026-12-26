@@ -338,7 +338,7 @@ async function handleApi(req, res, urlObj) {
   // Bootstrap all dashboard data
   if (method === "GET" && pathname === "/api/dashboard/bootstrap") {
     const stockList = db.prepare("SELECT * FROM cattle_stock ORDER BY CASE status WHEN 'Tersedia' THEN 0 ELSE 1 END, arrival_date DESC, id DESC").all().map(mapStockRow);
-    const mitraList = db.prepare("SELECT id, nama, jam, alamat, wa FROM bandar_partners ORDER BY id DESC").all();
+    const mitraList = db.prepare("SELECT id, nama, kategori, jam, alamat, wa, note FROM bandar_partners ORDER BY id DESC").all();
     const karkasRows = db.prepare("SELECT * FROM carcass_records ORDER BY date DESC, id DESC").all().map((r) => {
       const mapped = mapKarkasRow(r);
       if (!perms.canSeeFinancial) {
@@ -350,7 +350,7 @@ async function handleApi(req, res, urlObj) {
       return mapped;
     });
     const freshOrders = db.prepare("SELECT id, ref, nama, alamat, kebutuhan, kontak, ket, status, source, date FROM fresh_orders ORDER BY id DESC").all();
-    const partnerships = db.prepare("SELECT id, ref, nama, kontak, alamat, jenis, pesan, status, date FROM partnership_inquiries ORDER BY id DESC").all();
+    const partnerships = db.prepare("SELECT id, ref, nama, kontak, alamat, jenis, pesan, status, converted_partner_id AS convertedPartnerId, date FROM partnership_inquiries ORDER BY id DESC").all();
     const articles = db.prepare("SELECT * FROM articles ORDER BY id DESC").all().map(mapArticleRow);
     const activityLog = db.prepare("SELECT id, time, actor, action FROM activity_logs ORDER BY id DESC LIMIT 50").all();
     const users = perms.canViewUsers
@@ -558,19 +558,26 @@ async function handleApi(req, res, urlObj) {
   }
 
   // =========================================================================
-  // 4. MITRA BANDAR CRUD (Tambah, Edit, Hapus)
+  // 4. MITRA BANDAR & KEMITRAAN CRUD (Tambah, Edit, Hapus, + Promosi dari Pengajuan)
   // =========================================================================
   if (method === "POST" && pathname === "/api/mitra") {
     if (!perms.canWriteMitra) return sendJson(res, 403, { error: "Akses ditolak." });
     const b = await readJsonBody(req, 32 * 1024);
     const nama = String(b.nama || "").trim();
-    const jam = String(b.jam || "").trim();
+    const kategori = String(b.kategori || "Bandar Daging Pasar Tradisional").trim();
+    const jam = String(b.jam || "-").trim() || "-";
     const alamat = String(b.alamat || "").trim();
     const wa = String(b.wa || "").trim();
-    if (!nama || !jam || !alamat) return sendJson(res, 400, { error: "Nama, jam potong, dan alamat wajib diisi." });
-    const resIns = db.prepare("INSERT INTO bandar_partners (nama, jam, alamat, wa) VALUES (?, ?, ?, ?)").run(nama, jam, alamat, wa);
-    logActivity(actor, "Menambahkan mitra bandar baru: " + nama);
-    return sendJson(res, 201, { item: { id: Number(resIns.lastInsertRowid), nama, jam, alamat, wa } });
+    const note = String(b.note || "-").trim() || "-";
+    const fromInquiryId = Number(b.fromInquiryId || 0);
+    if (!nama || !alamat) return sendJson(res, 400, { error: "Nama mitra dan alamat wajib diisi." });
+    const resIns = db.prepare("INSERT INTO bandar_partners (nama, kategori, jam, alamat, wa, note) VALUES (?, ?, ?, ?, ?, ?)").run(nama, kategori, jam, alamat, wa, note);
+    const newPartnerId = Number(resIns.lastInsertRowid);
+    if (fromInquiryId > 0) {
+      db.prepare("UPDATE partnership_inquiries SET status = 'Menjadi Mitra', converted_partner_id = ? WHERE id = ?").run(newPartnerId, fromInquiryId);
+    }
+    logActivity(actor, "Menambahkan mitra baru (" + kategori + "): " + nama);
+    return sendJson(res, 201, { item: { id: newPartnerId, nama, kategori, jam, alamat, wa, note } });
   }
 
   const mitraIdMatch = /^\/api\/mitra\/(\d+)$/.exec(pathname);
@@ -580,12 +587,14 @@ async function handleApi(req, res, urlObj) {
       if (!perms.canWriteMitra) return sendJson(res, 403, { error: "Akses ditolak." });
       const b = await readJsonBody(req, 32 * 1024);
       const nama = String(b.nama || "").trim();
-      const jam = String(b.jam || "").trim();
+      const kategori = String(b.kategori || "Bandar Daging Pasar Tradisional").trim();
+      const jam = String(b.jam || "-").trim() || "-";
       const alamat = String(b.alamat || "").trim();
       const wa = String(b.wa || "").trim();
-      if (!nama || !jam || !alamat) return sendJson(res, 400, { error: "Nama, jam potong, dan alamat wajib diisi." });
-      db.prepare("UPDATE bandar_partners SET nama=?, jam=?, alamat=?, wa=? WHERE id=?").run(nama, jam, alamat, wa, id);
-      logActivity(actor, "Memperbarui data mitra bandar: " + nama);
+      const note = String(b.note || "-").trim() || "-";
+      if (!nama || !alamat) return sendJson(res, 400, { error: "Nama mitra dan alamat wajib diisi." });
+      db.prepare("UPDATE bandar_partners SET nama=?, kategori=?, jam=?, alamat=?, wa=?, note=? WHERE id=?").run(nama, kategori, jam, alamat, wa, note, id);
+      logActivity(actor, "Memperbarui data mitra (" + kategori + "): " + nama);
       return sendJson(res, 200, { ok: true });
     }
     if (method === "DELETE") {
@@ -593,7 +602,7 @@ async function handleApi(req, res, urlObj) {
       const existing = db.prepare("SELECT nama FROM bandar_partners WHERE id = ?").get(id);
       if (!existing) return sendJson(res, 404, { error: "Mitra tidak ditemukan." });
       db.prepare("DELETE FROM bandar_partners WHERE id = ?").run(id);
-      logActivity(actor, "Menghapus mitra bandar: " + existing.nama);
+      logActivity(actor, "Menghapus data mitra: " + existing.nama);
       return sendJson(res, 200, { ok: true });
     }
   }
